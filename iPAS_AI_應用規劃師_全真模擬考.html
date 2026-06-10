@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPAS AI 應用規劃師 — 全真模擬考</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-500: #6b7280;
+    --gray-700: #374151;
+    --gray-900: #111827;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-900);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ─── Welcome Screen ─── */
+  #welcome {
+    max-width: 640px; margin: 80px auto; padding: 40px; text-align: center;
+    background: #fff; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+  #welcome h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+  #welcome .sub { color: var(--gray-500); font-size: 14px; margin-bottom: 24px; }
+  .exam-info { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left; margin-bottom: 24px; }
+  .exam-info div { background: var(--gray-50); padding: 12px 16px; border-radius: 8px; font-size: 14px; }
+  .exam-info strong { display: block; color: var(--gray-900); }
+  .exam-info small { color: var(--gray-500); }
+  .btn-start {
+    display: inline-block; padding: 14px 48px; background: var(--primary); color: #fff;
+    border: none; border-radius: 10px; font-size: 17px; font-weight: 600;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .btn-start:hover { background: var(--primary-dark); }
+
+  /* ─── Exam Layout ─── */
+  #exam { display: none; }
+  .exam-header {
+    position: sticky; top: 0; z-index: 100;
+    background: #fff; border-bottom: 1px solid var(--gray-200);
+    padding: 10px 24px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .exam-header .title { font-weight: 700; font-size: 15px; color: var(--gray-900); }
+  .exam-header .title small { font-weight: 400; color: var(--gray-500); }
+  .exam-header .spacer { flex: 1; }
+  .timer { font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .timer.urgent { color: var(--danger); }
+  .exam-header .subject-tag {
+    padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 600;
+  }
+  .subject-tag.s1 { background: #dbeafe; color: #1e40af; }
+  .subject-tag.s2 { background: #d1fae5; color: #065f46; }
+
+  .exam-body { display: flex; max-width: 1200px; margin: 0 auto; min-height: calc(100vh - 60px); }
+
+  /* ─── Question Area ─── */
+  .question-area { flex: 1; padding: 24px 32px; }
+  .q-number { font-size: 13px; color: var(--gray-500); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .q-number .mark-badge { font-size: 11px; padding: 2px 8px; border-radius: 100px; background: #fef3c7; color: #92400e; display: none; }
+  .q-stem { font-size: 16px; font-weight: 500; margin-bottom: 20px; }
+
+  .q-opts { display: flex; flex-direction: column; gap: 8px; }
+  .q-opts button {
+    display: block; width: 100%; padding: 12px 16px; text-align: left;
+    border: 2px solid var(--gray-200); border-radius: 10px;
+    background: #fff; font-size: 15px; cursor: pointer;
+    transition: all 0.12s;
+  }
+  .q-opts button:hover:not(:disabled) { border-color: var(--primary-light); background: var(--gray-50); }
+  .q-opts button .label { font-weight: 600; margin-right: 6px; }
+  .q-opts button.selected { border-color: var(--primary); background: #eff6ff; }
+  .q-opts button:disabled { cursor: default; opacity: 0.7; }
+  .q-opts button.review-correct { border-color: var(--success); background: #d1fae5; }
+  .q-opts button.review-wrong { border-color: var(--danger); background: #fee2e2; }
+  .q-opts button.review-correct::after { content: " ✓"; color: var(--success); font-weight: 700; }
+  .q-opts button.review-wrong::after { content: " ✗"; color: var(--danger); font-weight: 700; }
+
+  .q-actions { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+  .q-actions button {
+    padding: 8px 20px; border-radius: 8px; border: 1px solid var(--gray-200);
+    background: #fff; cursor: pointer; font-size: 14px; font-weight: 500;
+    transition: all 0.12s;
+  }
+  .q-actions button:hover { border-color: var(--primary); color: var(--primary); }
+  .q-actions .btn-mark.marked { background: #fef3c7; border-color: var(--warning); color: #92400e; }
+  .q-actions .btn-prev-next { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-actions .btn-prev-next:hover { background: var(--primary-dark); color: #fff; }
+  .q-actions .btn-submit { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .q-actions .btn-submit:hover { background: #dc2626; }
+
+  /* ─── Review feedback ─── */
+  .q-review { display: none; margin-top: 16px; padding: 16px; border-radius: 10px; }
+  .q-review.show { display: block; }
+  .q-review .r-correct { font-weight: 700; color: var(--success); font-size: 15px; }
+  .q-review .r-wrong { font-weight: 700; color: var(--danger); font-size: 15px; }
+  .q-review .r-explain { margin-top: 6px; padding-left: 12px; border-left: 3px solid var(--primary); color: var(--gray-700); font-size: 14px; }
+  .q-review .r-explain + .r-explain { margin-top: 8px; }
+
+  /* ─── Navigation Panel ─── */
+  .nav-panel {
+    width: 200px; flex-shrink: 0;
+    background: #fff; border-left: 1px solid var(--gray-200);
+    padding: 16px; overflow-y: auto;
+    position: sticky; top: 60px; height: calc(100vh - 60px);
+  }
+  .nav-panel .nav-title { font-size: 12px; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .nav-grid button {
+    aspect-ratio: 1; border: 1px solid var(--gray-200); border-radius: 6px;
+    background: #fff; cursor: pointer; font-size: 12px; font-weight: 500;
+    transition: all 0.1s; display: flex; align-items: center; justify-content: center;
+  }
+  .nav-grid button:hover { border-color: var(--primary); }
+  .nav-grid button.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .nav-grid button.marked { border-color: var(--warning); background: #fef3c7; }
+  .nav-grid button.marked.answered { background: #f59e0b; color: #fff; }
+  .nav-grid button.current { box-shadow: 0 0 0 2px var(--gray-900); }
+  .nav-grid button.review-correct { background: var(--success); color: #fff; border-color: var(--success); }
+  .nav-grid button.review-wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+  .nav-divider { height: 1px; background: var(--gray-200); margin: 12px 0; }
+
+  /* ─── Results ─── */
+  #results { display: none; max-width: 800px; margin: 40px auto; padding: 0 24px; }
+  #results .result-card {
+    background: #fff; border-radius: 16px; padding: 40px; text-align: center;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+  #results h2 { font-size: 24px; margin-bottom: 8px; }
+  #results .pass { color: var(--success); font-weight: 800; font-size: 20px; }
+  #results .fail { color: var(--danger); font-weight: 800; font-size: 20px; }
+  .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+  .score-grid > div { background: var(--gray-50); padding: 16px; border-radius: 10px; }
+  .score-grid .num { font-size: 28px; font-weight: 800; }
+  .score-grid .lbl { font-size: 13px; color: var(--gray-500); }
+  .score-detail { text-align: left; margin: 20px 0; }
+  .score-detail table { width: 100%; border-collapse: collapse; }
+  .score-detail th, .score-detail td { padding: 10px 14px; border-bottom: 1px solid var(--gray-200); text-align: left; }
+  .score-detail th { background: var(--gray-100); font-weight: 600; }
+
+  .btn-review { padding: 12px 32px; background: var(--primary); color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; margin: 8px; }
+  .btn-review:hover { background: var(--primary-dark); }
+
+  @media (max-width: 768px) {
+    .exam-body { flex-direction: column; }
+    .nav-panel { width: 100%; position: static; height: auto; border-left: none; border-top: 1px solid var(--gray-200); }
+    .nav-grid { grid-template-columns: repeat(10, 1fr); }
+    .question-area { padding: 16px; }
+    .exam-header { padding: 8px 12px; }
+    .exam-info { grid-template-columns: 1fr; }
+    .score-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ Welcome ═══ -->
+<div id="welcome">
+  <h1>📝 iPAS AI 應用規劃師<br>初級 全真模擬考</h1>
+  <p class="sub">依據官方命題範圍與實際考題風格編製，含 50 題四選一選擇題（科目一 25 題 + 科目二 25 題）</p>
+  <div class="exam-info">
+    <div>
+      <strong>科目一</strong>
+      <small>人工智慧基礎概論 — 25 題</small>
+    </div>
+    <div>
+      <strong>科目二</strong>
+      <small>生成式 AI 應用與規劃 — 25 題</small>
+    </div>
+    <div>
+      <strong>考試時間</strong>
+      <small>60 分鐘（實際考場約 50 題/科）</small>
+    </div>
+    <div>
+      <strong>及格標準</strong>
+      <small>平均 ≥ 70 分，每科 ≥ 60 分</small>
+    </div>
+  </div>
+  <button class="btn-start" onclick="startExam()">開始考試</button>
+</div>
+
+<!-- ═══ Exam ═══ -->
+<div id="exam">
+  <div class="exam-header">
+    <div class="title">iPAS 模擬考 <small>· 初級</small></div>
+    <span class="subject-tag s1" id="headerSubject">科目一：人工智慧基礎概論</span>
+    <div class="spacer"></div>
+    <div class="timer" id="timerDisplay">60:00</div>
+  </div>
+
+  <div class="exam-body">
+    <div class="question-area" id="questionArea"></div>
+    <div class="nav-panel" id="navPanel">
+      <div class="nav-title">科目一</div>
+      <div class="nav-grid" id="navGrid1"></div>
+      <div class="nav-divider"></div>
+      <div class="nav-title">科目二</div>
+      <div class="nav-grid" id="navGrid2"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Results ═══ -->
+<div id="results">
+  <div class="result-card">
+    <h2>📊 考試結果</h2>
+    <div class="pass" id="resultPassFail"></div>
+    <div class="score-grid">
+      <div><div class="num" id="rTotal"></div><div class="lbl">總平均</div></div>
+      <div><div class="num" id="rSub1"></div><div class="lbl">科目一</div></div>
+      <div><div class="num" id="rSub2"></div><div class="lbl">科目二</div></div>
+    </div>
+    <div class="score-detail" id="scoreDetail"></div>
+    <button class="btn-review" onclick="showReview()">🔍 檢討答案</button>
+    <button class="btn-review" onclick="location.reload()">🔄 重新測驗</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// Question Bank — 40 questions (20 per subject)
+// Style: mirrors actual iPAS exam with scenario-based questions
+// ═══════════════════════════════════════════
+
+const QUESTIONS = [
+  // ─── 科目一：人工智慧基礎概論 (Q1-Q20) ───
+  {
+    id: 1, subj: 1,
+    stem: '關於《人工智慧基本法》的中央主管機關，下列敘述何者正確？',
+    opts: ['數位發展部', '國家科學及技術委員會（國科會）', '經濟部產業發展署', '國家發展委員會'],
+    correct: 1,
+    explain: '《人工智慧基本法》明定中央主管機關為國科會。數發部雖主管 AI 應用推廣，但非法定主管機關。',
+    wrongs: [
+      '數發部主管《公部門人工智慧應用參考手冊》等實務指引，非 AI 基本法主管機關。',
+      '產發署是 iPAS 證照主辦單位，負責產業人才培育。',
+      '國發會負責國家發展規劃，非法定 AI 主管機關。'
+    ]
+  },
+  {
+    id: 2, subj: 1,
+    stem: 'AI 基本法七大原則中，下列哪一項是強調「AI 系統的決策過程應能被理解與解釋」？',
+    opts: ['永續發展', '人類自主', '透明可解釋', '問責機制'],
+    correct: 2,
+    explain: '透明可解釋（Transparency & Explainability）要求 AI 系統的決策過程可被理解與解釋，是 AI 治理的核心原則之一。',
+    wrongs: [
+      '永續發展強調 AI 發展應兼顧環境與社會永續。',
+      '人類自主強調保留人類最終決策權（Human-in-the-loop）。',
+      '問責機制強調 AI 系統開發與部署的責任歸屬。'
+    ]
+  },
+  {
+    id: 3, subj: 1,
+    stem: '根據 AI 的法律定義，下列哪種系統「不」被認定為 AI？',
+    opts: [
+      '使用深度學習進行醫學影像判讀的系統',
+      '根據固定 if-else 規則進行信用評分的系統',
+      '使用強化學習進行自駕車決策的系統',
+      '使用 LLM 進行客服對話生成的系統'
+    ],
+    correct: 1,
+    explain: 'AI 的法定定義要求具備「自主運行能力」，透過演算法或機器學習運作。Rule-based 系統只按預設規則執行，不具備學習或自主決策能力。',
+    wrongs: [
+      '深度學習是機器學習的一種，完全符合 AI 定義。',
+      '強化學習是機器學習三大類型之一，具備自主學習能力。',
+      'LLM 是生成式 AI 核心技術，符合 AI 定義。'
+    ]
+  },
+  {
+    id: 4, subj: 1,
+    stem: '某國使用 AI 進行社會信用評分，根據年齡、種族等特徵評定個人信用，並在公共場所使用遠程生物辨識系統執法。根據 EU AI Act，此類應用屬於哪一風險等級？',
+    opts: ['不可接受風險', '高風險', '有限風險', '極小風險'],
+    correct: 0,
+    explain: '社會評分系統與遠程生物辨識在 EU AI Act 中被歸類為「不可接受風險」，直接禁止。因為它們對基本權利構成顯著威脅。',
+    wrongs: [
+      '高風險（如醫療設備、求职篩選）須符合嚴格規範但未被禁止。',
+      '有限風險（如聊天機器人）僅需履行透明度義務。',
+      '極小風險（如垃圾郵件過濾器）不受監管。'
+    ]
+  },
+  {
+    id: 5, subj: 1,
+    stem: '「Human-in-the-loop」的核心精神，最符合 AI 基本法中的哪一項原則？',
+    opts: ['隱私保護', '資安安全', '人類自主', '公平不歧視'],
+    correct: 2,
+    explain: '人類自主原則強調 AI 應輔助而非取代人類決策，保留人類最終決定權，正是 Human-in-the-loop 的核心精神。',
+    wrongs: [
+      '隱私保護涉及個資處理與保護。',
+      '資安安全涉及系統與資料的安全防護。',
+      '公平不歧視關注演算法偏見與公平性。'
+    ]
+  },
+  {
+    id: 6, subj: 1,
+    stem: '下列何者「不」屬於標準資料處理流程中的步驟？',
+    opts: ['資料收集', '資料清理', '資料壓縮', '資料視覺化'],
+    correct: 2,
+    explain: '標準流程：收集 → 清理 → 轉換 → 分析 → 視覺化。壓縮屬於儲存/傳輸環節。',
+    wrongs: [
+      '資料收集是獲取原始資料的第一步。',
+      '資料清理處理缺失值、異常值與重複資料。',
+      '資料視覺化將分析結果以圖表呈現。'
+    ]
+  },
+  {
+    id: 7, subj: 1,
+    stem: '多家醫院欲合作訓練 AI 診斷模型，但受限於個資法無法直接共享病患資料。下列哪種技術最適合解決此問題？',
+    opts: ['資料壓縮', '聯邦學習（Federated Learning）', '主成分分析（PCA）', '資料正規化'],
+    correct: 1,
+    explain: '聯邦學習讓各機構在本地訓練模型，只回傳參數而不傳送原始資料，既保護隱私又能協作訓練。',
+    wrongs: [
+      '壓縮不解決隱私保護問題。',
+      'PCA 是降維技術，無法保證隱私安全。',
+      '正規化是將資料縮放到特定範圍，與隱私無關。'
+    ]
+  },
+  {
+    id: 8, subj: 1,
+    stem: '資料品質的四大衡量維度不包括下列何者？',
+    opts: ['完整性', '價格高低', '一致性', '時效性'],
+    correct: 1,
+    explain: '四大維度：完整性、一致性、準確性、時效性。價格高低是商業考量。',
+    wrongs: [
+      '完整性指資料有無缺失值。',
+      '一致性指資料格式是否統一。',
+      '時效性指資料是否夠新。'
+    ]
+  },
+  {
+    id: 9, subj: 1,
+    stem: '下列哪一種演算法屬於「非監督式學習」？',
+    opts: ['線性迴歸', '邏輯迴歸', 'K-Means', '隨機森林'],
+    correct: 2,
+    explain: 'K-Means 是非監督式學習的分群演算法，不需要標籤資料。其餘三者都需要標籤資料，屬於監督式學習。',
+    wrongs: [
+      '線性迴歸是監督式學習的迴歸任務。',
+      '邏輯迴歸是監督式學習的分類演算法。',
+      '隨機森林是監督式學習的分類/迴歸演算法。'
+    ]
+  },
+  {
+    id: 10, subj: 1,
+    stem: '預測房價（連續數值）應使用哪一種損失函數？',
+    opts: ['Cross Entropy Loss', 'Mean Squared Error (MSE)', 'Hinge Loss', 'Categorical Cross Entropy'],
+    correct: 1,
+    explain: '房價預測是迴歸問題，MSE 計算預測值與真實值差距的平方平均，是迴歸最常用的損失函數。',
+    wrongs: [
+      'Cross Entropy 用於分類問題。',
+      'Hinge Loss 用於 SVM 分類。',
+      'Categorical Cross Entropy 用於多分類問題。'
+    ]
+  },
+  {
+    id: 11, subj: 1,
+    stem: '模型在訓練集準確率達 99%，但在測試集僅 62%。這是什麼現象？',
+    opts: ['欠擬合（Underfitting）', '過擬合（Overfitting）', '梯度消失', '災難性遺忘'],
+    correct: 1,
+    explain: '過擬合是模型過度學習訓練資料的細節與雜訊，導致訓練集表現極佳但測試集差。常見解法：正則化、增加資料量、Dropout。',
+    wrongs: [
+      '欠擬合連訓練資料都學不好，訓練和測試表現都差。',
+      '梯度消失是深層網路訓練的梯度問題。',
+      '災難性遺忘是學習新任務後忘記舊知識。'
+    ]
+  },
+  {
+    id: 12, subj: 1,
+    stem: '資料集正類與負類比例為 1:99，哪個指標最能反映模型真實性能？',
+    opts: ['準確率（Accuracy）', 'F1-Score', '訓練時間', '模型參數量'],
+    correct: 1,
+    explain: 'F1-Score 是精確率與召回率的調和平均，能公平評估對少數類的辨識能力。在不平衡資料中，全猜多數類 Accuracy 仍可達 99%。',
+    wrongs: [
+      'Accuracy 在不平衡資料中會嚴重誤導。',
+      '訓練時間是效率指標。',
+      '參數量反映複雜度，與表現無直接關聯。'
+    ]
+  },
+  {
+    id: 13, subj: 1,
+    stem: '一家電商想根據顧客的購買行為自動分群，進行精準行銷。應使用哪種學習方式？',
+    opts: ['監督式學習 — 線性迴歸', '非監督式學習 — K-Means 分群', '監督式學習 — 決策樹', '強化學習 — Q-Learning'],
+    correct: 1,
+    explain: '顧客分群不需要預先標籤，根據行為特徵將顧客分成不同群體，是非監督式分群的典型應用。',
+    wrongs: [
+      '線性迴歸預測連續值，不適合分群。',
+      '決策樹需要標籤資料進行分類。',
+      'Q-Learning 是強化學習，用於序列決策問題。'
+    ]
+  },
+  {
+    id: 14, subj: 1,
+    stem: '鑑別式 AI（Discriminative AI）的主要特性為何？',
+    opts: [
+      '學習資料的整體分佈以生成新樣本',
+      '學習類別之間的決策邊界以進行分類',
+      '不需要任何訓練資料',
+      '只能用於自然語言處理'
+    ],
+    correct: 1,
+    explain: '鑑別式 AI 的核心是學習不同類別之間的決策邊界，目標是區分輸入屬於哪一類（如 SVM 分類貓狗）。',
+    wrongs: [
+      '學習分佈生成新樣本是生成式 AI 的特性。',
+      '所有 AI 模型都需要訓練資料。',
+      '鑑別式廣泛用於分類、迴歸、異常檢測等。'
+    ]
+  },
+  {
+    id: 15, subj: 1,
+    stem: 'RAG（檢索增強生成）架構的主要目的是什麼？',
+    opts: [
+      '減少模型參數量以加快推理',
+      '讓模型在不重新訓練下結合外部知識庫回答問題',
+      '取代所有深度學習模型',
+      '讓模型只根據訓練資料回答問題'
+    ],
+    correct: 1,
+    explain: 'RAG 在 LLM 回答前先從外部知識庫檢索相關資訊，再將檢索結果作為提示送入模型生成答案。優點：減少幻覺、知識可更新、不需重新訓練。',
+    wrongs: [
+      'RAG 不改變參數量，反而增加推理時間。',
+      'RAG 不是取代深度學習，而是補充架構。',
+      'RAG 的核心恰恰是讓模型超越訓練資料。'
+    ]
+  },
+  {
+    id: 16, subj: 1,
+    stem: '關於強化學習（Reinforcement Learning），下列敘述何者正確？',
+    opts: [
+      '需要大量已標記的訓練資料',
+      '透過獎勵機制讓 Agent 自主學習最佳策略',
+      '只能用於遊戲領域',
+      '與監督式學習完全相同'
+    ],
+    correct: 1,
+    explain: '強化學習中 Agent 透過與環境互動，根據獲得的獎勵或懲罰來調整行為，逐步學習最佳策略。典型應用：圍棋（AlphaGo）、自動駕駛。',
+    wrongs: [
+      '強化學習不需要預先標記的資料，而是從互動中學習。',
+      '強化學習廣泛應用於機器人、推薦系統、金融等領域。',
+      '強化學習與監督式學習的學習方式完全不同。'
+    ]
+  },
+  {
+    id: 17, subj: 1,
+    stem: 'LoRA（Low-Rank Adaptation）技術的主要優點是什麼？',
+    opts: [
+      '大幅增加模型參數量以提升準確率',
+      '在不需要完整微調的情況下高效適應新任務',
+      '只能應用於電腦視覺任務',
+      '完全取代傳統的模型訓練方法'
+    ],
+    correct: 1,
+    explain: 'LoRA 在原始權重旁加入低秩矩陣來適應新任務，只需訓練 0.1-1% 的參數，大幅降低記憶體需求與訓練時間。',
+    wrongs: [
+      'LoRA 不改變原始參數量。',
+      'LoRA 廣泛應用於 LLM 微調，不限於視覺。',
+      'LoRA 是補充而非取代傳統訓練。'
+    ]
+  },
+  {
+    id: 18, subj: 1,
+    stem: 'MLOps 中，模型部署後發現預測品質隨時間下降。下列哪項措施最能有效應對此問題？',
+    opts: [
+      '重新從頭訓練一個更大的模型',
+      '建立模型監控機制，定期評估並觸發重新訓練',
+      '增加硬體設備預算',
+      '降低模型上線的品質標準'
+    ],
+    correct: 1,
+    explain: '模型衰退（Model Drift）是常見問題，應建立持續監控機制（資料分佈監控、預測品質追蹤），在品質下降時自動觸發重新訓練。',
+    wrongs: [
+      '更大的模型不一定解決衰退問題，反而增加成本。',
+      '硬體升級無法解決模型衰退。',
+      '降低品質標準不是正規做法。'
+    ]
+  },
+  {
+    id: 19, subj: 1,
+    stem: '聯邦學習（Federated Learning）在醫療領域的主要優勢為何？',
+    opts: [
+      '加快模型訓練速度',
+      '在不共享原始病患資料的前提下協作訓練模型',
+      '減少模型所需的訓練資料量',
+      '完全消除模型偏見'
+    ],
+    correct: 1,
+    explain: '聯邦學習讓各醫療機構在本地訓練，只回傳模型參數（權重/梯度）而不傳送原始病患資料，既保護隱私又能協作訓練。',
+    wrongs: [
+      '聯邦學習通常比集中式訓練慢。',
+      '聯邦學習仍需足夠的分散式資料。',
+      '聯邦學習不能完全消除偏見。'
+    ]
+  },
+  {
+    id: 20, subj: 1,
+    stem: '關於 AI 系統的「偏見（Bias）」，下列敘述何者正確？',
+    opts: [
+      'AI 系統天生客觀，不會有偏見',
+      '訓練資料中的歷史偏見可能被 AI 學習並放大',
+      '偏見只來自演算法，與訓練資料無關',
+      '使用更多 GPU 即可解決偏見問題'
+    ],
+    correct: 1,
+    explain: '如果訓練資料包含歷史偏見（如性別歧視），AI 模型會學習並可能在決策中放大這些偏見。這是 AI 治理中「公平不歧視」原則要解決的核心問題。',
+    wrongs: [
+      'AI 的行為完全取決於訓練資料和演算法設計。',
+      '偏見來源包含資料偏見和演算法偏見兩者。',
+      '硬體無法解決偏見問題。'
+    ]
+  },
+
+  // ─── 科目一追加 5 題 (Q21-Q25) ───
+  {
+    id: 21, subj: 1,
+    stem: '在分類任務中，若模型將「正常郵件」誤判為「垃圾郵件」，在混淆矩陣中屬於哪一類？',
+    opts: ['真陽性（TP）', '偽陽性（FP）', '真陰性（TN）', '偽陰性（FN）'],
+    correct: 1,
+    explain: '偽陽性（False Positive）是指模型將負類（正常郵件）錯誤預測為正類（垃圾郵件）。混淆矩陣四象限：TP/FP/FN/TN。',
+    wrongs: [
+      '真陽性是正確預測為正類（垃圾郵件正確辨識）。',
+      '真陰性是正確預測為負類（正常郵件正確辨識）。',
+      '偽陰性是將正類誤判為負類（垃圾郵件被放行）。'
+    ]
+  },
+  {
+    id: 22, subj: 1,
+    stem: '關於「溫度參數（Temperature）」在 LLM 中的作用，下列敘述何者正確？',
+    opts: [
+      '控制 GPU 的運算溫度',
+      '控制輸出隨機性：溫度越高，輸出越多樣化',
+      '調整模型的參數量',
+      '決定訓練資料的規模'
+    ],
+    correct: 1,
+    explain: 'Temperature 是 LLM 推論時的超參數，控制機率分佈的平滑度。高溫度（>1）使輸出更多樣隨機，低溫度（<1）使輸出更確定集中。',
+    wrongs: [
+      'Temperature 是模型參數，與硬體溫度無關。',
+      'Temperature 不影響參數量。',
+      'Temperature 是推論階段的設定，與訓練資料無關。'
+    ]
+  },
+  {
+    id: 23, subj: 1,
+    stem: '一家公司想訓練模型辨識產品瑕疵，但瑕疵品數量極少（正常品 1000 件、瑕疵品 5 件）。下列哪種方法最適合處理此問題？',
+    opts: [
+      '直接使用原始資料訓練',
+      '使用 SMOTE 合成少數類樣本，或對多數類進行降抽樣',
+      '刪除所有正常品資料',
+      '增加模型層數'
+    ],
+    correct: 1,
+    explain: 'SMOTE（合成少數類過採樣技術）透過在少數類樣本間插值生成合成樣本，平衡類別分佈。降抽樣（Under-sampling）則是隨機移除多數類樣本。',
+    wrongs: [
+      '直接訓練會導致模型完全忽略瑕疵類。',
+      '刪除正常品會失去大量有用資訊。',
+      '增加模型層數無法解決類別不平衡問題。'
+    ]
+  },
+  {
+    id: 24, subj: 1,
+    stem: '下列何者是「可解釋 AI（XAI）」的主要目標？',
+    opts: [
+      '讓 AI 模型的推理過程與決策依據能被理解',
+      '讓 AI 模型的運算速度變快',
+      '減少模型所需的訓練資料',
+      '讓模型不需要 GPU 也能運行'
+    ],
+    correct: 0,
+    explain: '可解釋 AI（XAI）旨在讓 AI 模型的內部運作與決策過程透明化、可理解，是 AI 治理中「透明可解釋」原則的技術實踐。',
+    wrongs: [
+      'XAI 不直接影響運算速度。',
+      'XAI 與訓練資料量無關。',
+      'XAI 是關於可解釋性，非硬體需求。'
+    ]
+  },
+  {
+    id: 25, subj: 1,
+    stem: '關於「向量資料庫（Vector Database）」在 AI 應用中的角色，下列敘述何者正確？',
+    opts: [
+      '用來儲存傳統關聯式資料',
+      '用來儲存與檢索 embeddings 向量，支援語意相似度搜尋',
+      '用來編譯程式碼',
+      '用來訓練機器學習模型'
+    ],
+    correct: 1,
+    explain: '向量資料庫專門儲存與索引 embeddings（文字、圖像等的向量表示），支援高效率的近似最近鄰搜尋，是 RAG 架構中的關鍵元件。',
+    wrongs: [
+      '向量資料庫儲存向量而非關聯式表格資料。',
+      '向量資料庫不是編譯器。',
+      '向量資料庫用於推論階段的檢索，非訓練。'
+    ]
+  },
+
+  // ─── 科目二：生成式 AI 應用與規劃 (Q26-Q45) ───
+  {
+    id: 26, subj: 2,
+    stem: '下列何者是 No Code 平台的「主要限制」？',
+    opts: [
+      '開發速度太慢',
+      '當需求超出平台預設功能時，客製化困難',
+      '只能由專業程式設計師操作',
+      '成本遠高於傳統開發'
+    ],
+    correct: 1,
+    explain: 'No Code 平台的主要限制是靈活性不足，當需求超出預設功能範圍時，客製化非常困難。這是選擇平台時必須權衡的取捨。',
+    wrongs: [
+      'No Code 的優勢之一是加速開發。',
+      'No Code 的目標使用者正是非程式背景人員。',
+      'No Code 通常降低成本。'
+    ]
+  },
+  {
+    id: 27, subj: 2,
+    stem: 'Chain-of-Thought（思維鏈）Prompting 的主要目的是什麼？',
+    opts: [
+      '讓模型更快速地回應',
+      '讓模型逐步推理，提高複雜問題的正確率',
+      '減少模型的文字輸出長度',
+      '讓模型只輸出是/否的答案'
+    ],
+    correct: 1,
+    explain: 'CoT 要求在提示中引導模型一步一步展示推理過程後再給出答案，能顯著提升 LLM 在數學、邏輯推理等複雜任務的表現。',
+    wrongs: [
+      'CoT 會增加推理時間而不是加快。',
+      'CoT 增加輸出長度。',
+      'CoT 鼓勵展開推理而非簡化輸出。'
+    ]
+  },
+  {
+    id: 28, subj: 2,
+    stem: '下列何者「不」屬於生成式 AI 應用工具？',
+    opts: ['GitHub Copilot', 'Midjourney', 'Tableau', 'Suno'],
+    correct: 2,
+    explain: 'Tableau 是資料視覺化與 BI 分析工具，不屬於生成式 AI。Copilot（程式碼生成）、Midjourney（圖像生成）、Suno（音樂生成）皆為生成式 AI。',
+    wrongs: [
+      'Copilot 是 AI 程式碼生成工具。',
+      'Midjourney 是文字生成圖像工具。',
+      'Suno 是 AI 音樂生成工具。'
+    ]
+  },
+  {
+    id: 29, subj: 2,
+    stem: 'MCP（Model Context Protocol）的資料流向順序為何？',
+    opts: [
+      'MCP Server → AI Host → MCP Client → 使用者',
+      'AI Host → MCP Client → MCP Server → 回傳給 AI Host',
+      '使用者 → MCP Server → AI Host → MCP Client',
+      'MCP Client → AI Host → MCP Server → 資料庫'
+    ],
+    correct: 1,
+    explain: 'MCP 流程：AI Host（如 Claude Desktop）發送請求 → MCP Client 轉發 → MCP Server 存取外部資源 → 回傳給 AI Host 處理。',
+    wrongs: [
+      'MCP Server 是被動等待請求的角色。',
+      '使用者不直接與 MCP Server 互動。',
+      'MCP Client 是中介角色。'
+    ]
+  },
+  {
+    id: 30, subj: 2,
+    stem: '企業導入 AI 應從四個面向評估，下列何者「不」屬於其中？',
+    opts: ['技術面向', '法規面向', '品牌知名度面向', '效益面向'],
+    correct: 2,
+    explain: '四大面向：技術（基礎設施、資料品質）、法規（合規、個資）、組織（人才、變革）、效益（ROI、KPI）。品牌知名度是市場行銷議題。',
+    wrongs: [
+      '技術面向評估基礎設施與資料品質。',
+      '法規面向評估合規與個資保護。',
+      '效益面向評估 ROI 與 KPI。'
+    ]
+  },
+  {
+    id: 31, subj: 2,
+    stem: '生成式 AI 的「幻覺（Hallucination）」是指什麼？',
+    opts: [
+      'AI 系統運作速度變得非常緩慢',
+      'AI 產生看似合理但實際上錯誤的內容',
+      'AI 系統突然當機無法回應',
+      'AI 只能處理特定語言的輸入'
+    ],
+    correct: 1,
+    explain: '幻覺是指 LLM 生成流暢但內容錯誤的輸出，原因是模型本質是「預測下一個詞」而非真正「理解事實」。這是生成式 AI 最大的挑戰之一。',
+    wrongs: [
+      '速度變慢是效能問題。',
+      '系統當機是穩定性問題。',
+      '語言限制是功能範圍問題。'
+    ]
+  },
+  {
+    id: 32, subj: 2,
+    stem: '某金融機構導入生成式 AI 客服，下列哪一項風險管理措施最優先？',
+    opts: [
+      '選擇美觀的對話介面設計',
+      '確保 AI 不回洩客戶個資且回覆內容符合金融監理規範',
+      '採購最高效能的 GPU 伺服器',
+      '立即裁減 50% 的客服人力'
+    ],
+    correct: 1,
+    explain: '金融業導入 AI 首要面對法規合規與資料安全。個資洩漏可能導致嚴重法律責任與商譽損失。必須確保不回傳個資、內容符合金融監理規範。',
+    wrongs: [
+      'UI 重要但優先級低於法規安全。',
+      '硬體效能不凌駕於法規風險之上。',
+      '導入目標應是提升效率而非裁員。'
+    ]
+  },
+  {
+    id: 33, subj: 2,
+    stem: '某零售公司導入 GenAI 自動生成商品文案。下列哪項評估「不」屬於「組織面向」？',
+    opts: [
+      '員工是否具備操作 AI 工具的能力',
+      '是否需要調整現有工作流程',
+      'AI 生成的文案是否符合個資法',
+      '高層主管是否支持此變革'
+    ],
+    correct: 2,
+    explain: '個資法規範屬於「法規面向」。組織面向聚焦人才技能、變革管理、跨部門協作、高層支持等。',
+    wrongs: [
+      '員工能力是組織面向的人才議題。',
+      '流程調整是組織變革管理。',
+      '高層支持是組織推動變革的關鍵因素。'
+    ]
+  },
+  {
+    id: 34, subj: 2,
+    stem: 'Solution Graph 在 Agentic AI 中的主要功能是什麼？',
+    opts: [
+      '繪製公司組織架構圖',
+      '描述任務步驟與工具關係，讓 Agent 進行多步推理與決策',
+      '取代傳統關聯式資料庫',
+      '用於訓練圖像生成模型'
+    ],
+    correct: 1,
+    explain: 'Solution Graph 以圖結構定義任務分解方式、各步驟的依賴關係及需要調用的工具/API，讓 Agent 有條理地執行複雜任務。',
+    wrongs: [
+      '組織架構圖描述人和部門的關係。',
+      'Solution Graph 是任務規劃結構，非資料庫。',
+      'Solution Graph 用於任務規劃，非圖像生成。'
+    ]
+  },
+  {
+    id: 35, subj: 2,
+    stem: '關於「監理沙盒（Regulatory Sandbox）」的敘述，下列何者正確？',
+    opts: [
+      '禁止所有 AI 相關實驗',
+      '提供有限範圍的測試環境，讓創新技術在監管豁免下實驗',
+      '是一種專門訓練 AI 的特殊硬體設備',
+      '是防止 AI 被惡意攻擊的防火牆系統'
+    ],
+    correct: 1,
+    explain: '監理沙盒是監管機構提供的有限範圍、有限時間測試環境，讓企業在放寬部分法規下測試創新服務，同時保護消費者權益。',
+    wrongs: [
+      '目的恰恰是允許在可控範圍內實驗。',
+      '監理沙盒是法規概念，非硬體。',
+      '監理沙盒是法規面的創新實驗機制。'
+    ]
+  },
+  {
+    id: 36, subj: 2,
+    stem: 'MMLU（Massive Multitask Language Understanding）的主要用途為何？',
+    opts: [
+      '訓練圖像生成模型',
+      '評估 LLM 在人文、社會、自然科學等多領域的綜合知識理解能力',
+      '作為 No Code 平台的開發框架',
+      '用來壓縮大型語言模型的演算法'
+    ],
+    correct: 1,
+    explain: 'MMLU 包含 57 個學科領域的多選題，是目前最廣泛使用的 LLM 評測基準（Benchmark），用來評估模型的廣泛知識與推理能力。',
+    wrongs: [
+      'MMLU 是文字題目資料集。',
+      'MMLU 是評測基準，非開發框架。',
+      '模型壓縮技術與 MMLU 無關。'
+    ]
+  },
+  {
+    id: 37, subj: 2,
+    stem: '醫生使用 AI 系統：語音輸入 → LLM → 生成報告。已排除語音辨識問題，但醫生說「術後復健流程」AI 卻生成「術前須知」。最可能的原因？',
+    opts: [
+      '模型參數量不夠大',
+      'Prompt 沒有設計好，導致 LLM 分類錯誤',
+      '醫生的口音太重',
+      'GPU 顯示卡記憶體不足'
+    ],
+    correct: 1,
+    explain: '題目已排除語音辨識，輸入文字正確。LLM 錯誤分類表示 Prompt 設計不夠精確，沒有明確指示模型應根據輸入內容正確分類。Prompt Engineering 是關鍵。',
+    wrongs: [
+      '參數量影響能力上限，非分類錯誤主因。',
+      '語音辨識已排除。',
+      'GPU 影響速度，不影響正確性。'
+    ]
+  },
+  {
+    id: 38, subj: 2,
+    stem: 'Agentic AI 與傳統 LLM 應用的主要差異為何？',
+    opts: [
+      'Agentic AI 只能處理文字輸入',
+      'Agentic AI 能自主規劃任務、調用工具並執行多步驟操作',
+      'Agentic AI 不需要任何提示詞',
+      'Agentic AI 的運作速度比傳統 LLM 慢很多'
+    ],
+    correct: 1,
+    explain: 'Agentic AI 的核心在於自主性：能理解目標、規劃任務步驟、動態調用外部工具/API、執行多步操作，而非被動地一次回應一個問題。',
+    wrongs: [
+      'Agentic AI 可處理多模態輸入。',
+      'Agentic AI 仍需要提示詞來定義目標。',
+      '速度非主要差異點。'
+    ]
+  },
+  {
+    id: 39, subj: 2,
+    stem: '在使用生成式 AI 時，「Few-shot Prompting」是指什麼？',
+    opts: [
+      '完全不給任何範例，直接提問',
+      '在提示中提供少量範例，引導模型理解任務',
+      '要求模型只回覆非常簡短的答案',
+      '限制模型只能使用少量的訓練資料'
+    ],
+    correct: 1,
+    explain: 'Few-shot Prompting 是在提示中提供數個輸入-輸出範例，讓模型透過範例理解任務模式後再回答新的問題，能顯著提升模型表現。',
+    wrongs: [
+      '不給範例是 Zero-shot Prompting。',
+      'Few-shot 指的是範例數量，非回覆長度。',
+      'Few-shot 是推論階段的技術，與訓練資料無關。'
+    ]
+  },
+  {
+    id: 40, subj: 2,
+    stem: '下列哪一項「不是」生成式 AI 導入時的常見風險？',
+    opts: [
+      '模型幻覺導致輸出錯誤資訊',
+      '訓練資料中的偏見被放大',
+      '模型參數量自動倍增',
+      'Prompt Injection 安全攻擊'
+    ],
+    correct: 2,
+    explain: '模型參數量是固定的設計選擇，不會自動倍增。幻覺、偏見、Prompt Injection 都是生成式 AI 的已知風險。',
+    wrongs: [
+      '幻覺是生成式 AI 最主要的挑戰之一。',
+      '偏見是 AI 治理的重要課題。',
+      'Prompt Injection 是透過惡意提示繞過安全限制的攻擊。'
+    ]
+  },
+  {
+    id: 41, subj: 2,
+    stem: '一家製造業公司想導入 AI 進行產品缺陷檢測。在導入評估階段，下列哪項屬於「技術面向」的考量？',
+    opts: [
+      '員工是否願意接受新系統',
+      '現有生產線的資料品質是否足夠訓練模型',
+      '導入案的投資報酬率',
+      '是否符合個資法規'
+    ],
+    correct: 1,
+    explain: '技術面向評估基礎設施、資料品質與模型選擇。資料品質直接影響模型訓練效果，屬於技術可行性評估的核心項目。',
+    wrongs: [
+      '員工接受度屬於組織面向。',
+      '投資報酬率屬於效益面向。',
+      '法規合規屬於法規面向。'
+    ]
+  },
+  {
+    id: 42, subj: 2,
+    stem: '關於「災難性遺忘（Catastrophic Forgetting）」的敘述，下列何者正確？',
+    opts: [
+      '模型訓練時 GPU 記憶體不足導致當機',
+      '模型在學習新任務後忘記之前學過的知識',
+      '模型訓練資料被意外刪除',
+      '模型部署後預測速度突然變慢'
+    ],
+    correct: 1,
+    explain: '災難性遺忘是指在連續學習（Continual Learning）中，模型學習新任務後，舊任務的知識被大幅覆蓋或遺忘的現象。',
+    wrongs: [
+      '這是硬體資源問題。',
+      '這是資料管理問題。',
+      '這是效能問題。'
+    ]
+  },
+  {
+    id: 43, subj: 2,
+    stem: '多模態 AI（Multimodal AI）的核心能力是什麼？',
+    opts: [
+      '只能處理一種類型的資料',
+      '能夠同時處理和理解多種型態的資料（如文字、圖像、語音）',
+      '只能在超級電腦上運行',
+      '不需要任何訓練資料'
+    ],
+    correct: 1,
+    explain: '多模態 AI 能同時處理文字、圖像、語音、影片等多種資料型態，並在不同模態之間進行推理與生成。例如 GPT-4V 可同時理解圖片和文字。',
+    wrongs: [
+      '多模態的核心就是處理多種資料型態。',
+      '多模態模型可在一般硬體上運行。',
+      '所有 AI 模型都需要訓練資料。'
+    ]
+  },
+  {
+    id: 44, subj: 2,
+    stem: 'Prompt Injection 攻擊的主要方式是什麼？',
+    opts: [
+      '透過大量請求使 AI 系統超載',
+      '透過精心設計的提示詞繞過 AI 模型的安全限制',
+      '直接攻擊伺服器作業系統',
+      '攔截 AI 模型與資料庫之間的通訊'
+    ],
+    correct: 1,
+    explain: 'Prompt Injection 是透過設計惡意提示詞，讓 LLM 忽略原有指令或繞過安全限制，執行非預期的行為。例如讓客服機器人說出不該揭露的資訊。',
+    wrongs: [
+      '這是 DDoS 攻擊。',
+      '這是傳統的系統攻擊。',
+      '這是中間人攻擊（MITM）。'
+    ]
+  },
+  {
+    id: 45, subj: 2,
+    stem: '企業導入生成式 AI 時，若發現模型對特定族群的輸出帶有負面刻板印象，下列哪項措施最適合？',
+    opts: [
+      '忽略此問題，因為 AI 本來就中立',
+      '檢視訓練資料來源，導入偏見檢測與緩解機制，並進行模型微調',
+      '直接更換硬體設備',
+      '增加模型參數量'
+    ],
+    correct: 1,
+    explain: '解決模型偏見應從資料源頭著手：檢查訓練資料的代表性與平衡性，導入偏見檢測工具，並透過微調或 RLHF 等技術緩解偏見問題。這是 AI 治理的核心實務。',
+    wrongs: [
+      'AI 不天生中立，忽視偏見可能導致嚴重後果。',
+      '硬體無法解決偏見問題。',
+      '增加參數量可能反而放大偏見。'
+    ]
+  },
+
+  // ─── 科目二追加 5 題 (Q46-Q50) ───
+  {
+    id: 46, subj: 2,
+    stem: '知識圖譜（Knowledge Graph）在 AI 應用中的主要功能是什麼？',
+    opts: [
+      '儲存大量的圖片檔案',
+      '以結構化方式組織實體之間的關係，支援語意推理',
+      '取代深度學習模型',
+      '只用於自然語言處理的資料前處理'
+    ],
+    correct: 1,
+    explain: '知識圖譜以「實體-關係-實體」的三元組結構化儲存知識，支援語意搜尋、推理與可解釋性，常用於 RAG 與 Graph Prompting。',
+    wrongs: [
+      '知識圖譜儲存的是結構化知識而非圖片。',
+      '知識圖譜是補充而非取代深度學習。',
+      '知識圖譜廣泛應用於推薦系統、問答系統等，不限於 NLP 前處理。'
+    ]
+  },
+  {
+    id: 47, subj: 2,
+    stem: '下列哪一項「不」屬於生成式 AI 的常見「微調（Fine-tuning）」方法？',
+    opts: [
+      '全面微調（Full Fine-tuning）',
+      'LoRA（Low-Rank Adaptation）',
+      'SQL 查詢優化',
+      'Prompt Tuning'
+    ],
+    correct: 2,
+    explain: 'SQL 查詢優化是資料庫效能調校技術，完全不屬於 AI 模型微調方法。常見微調方法包括 Full Fine-tuning、LoRA、Prefix Tuning、Prompt Tuning 等。',
+    wrongs: [
+      '全面微調是更新所有模型參數的傳統方法。',
+      'LoRA 是高效微調（PEFT）的代表方法。',
+      'Prompt Tuning 是透過學習 soft prompt 進行微調。'
+    ]
+  },
+  {
+    id: 48, subj: 2,
+    stem: '一家電商公司導入 AI 客服機器人後，發現機器人經常重複相同的回覆模板，無法針對特定問題給出差異化答案。此問題最可能與下列何者有關？',
+    opts: [
+      '溫度參數（Temperature）設定過低，導致輸出缺乏多樣性',
+      'GPU 記憶體不足',
+      '訓練資料量太大',
+      '模型參數量過多'
+    ],
+    correct: 0,
+    explain: 'Temperature 設定過低會使模型傾向選擇機率最高的詞彙，導致輸出單調、缺乏多樣性。調高 Temperature 可以增加回覆的變化性。',
+    wrongs: [
+      'GPU 記憶體不足會導致當機或速度慢，非輸出單調。',
+      '訓練資料量大通常有助於輸出多樣性。',
+      '參數量過多通常不會導致輸出單調。'
+    ]
+  },
+  {
+    id: 49, subj: 2,
+    stem: '在 RAG 架構中，如果檢索到的文件與使用者問題不相關，最可能導致的問題是什麼？',
+    opts: [
+      '模型推理速度變快',
+      'LLM 生成的回覆可能包含錯誤或不相關的資訊',
+      '模型參數量自動減少',
+      '向量資料庫會自動刪除該文件'
+    ],
+    correct: 1,
+    explain: 'RAG 的核心是將檢索結果作為 LLM 的上下文。若檢索到不相關文件，LLM 可能根據錯誤上下文生成不正確或無關的回覆。這是 RAG 系統中「檢索品質」的關鍵挑戰。',
+    wrongs: [
+      '不相關的檢索不會加快推理速度。',
+      '參數量不會因檢索結果而改變。',
+      '向量資料庫不會自動刪除文件。'
+    ]
+  },
+  {
+    id: 50, subj: 2,
+    stem: '關於 AI 專案的「概念驗證（Proof of Concept, POC）」階段，下列敘述何者正確？',
+    opts: [
+      'POC 階段應直接將系統部署到正式環境',
+      'POC 是在小規模範圍內驗證 AI 方案的可行性，降低導入風險',
+      'POC 完成後就不需要再監控模型表現',
+      'POC 階段不需要定義任何成功指標'
+    ],
+    correct: 1,
+    explain: 'POC 是在有限範圍內測試 AI 解決方案的可行性，透過定義明確的 KPI 來驗證技術與業務效益，是 AI 導入標準流程中的關鍵步驟，可降低全面導入的風險。',
+    wrongs: [
+      'POC 在測試環境而非正式環境進行。',
+      'POC 通過後仍需要持續監控（MLOps）。',
+      'POC 必須事先定義成功指標才能評估結果。'
+    ]
+  }
+];
+
+// ═══════════════════════════════════════════
+// Exam Engine
+// ═══════════════════════════════════════════
+
+const TOTAL_TIME = 60 * 60; // 60 minutes in seconds
+let state = {
+  answers: {},           // qId -> selected option index
+  marked: {},            // qId -> boolean
+  currentIdx: 0,         // 0-39
+  timeLeft: TOTAL_TIME,
+  timerId: null,
+  finished: false
+};
+
+function startExam() {
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('exam').style.display = 'block';
+  buildNav();
+  showQuestion(0);
+  state.timerId = setInterval(tick, 1000);
+}
+
+function tick() {
+  state.timeLeft--;
+  const m = Math.floor(state.timeLeft / 60);
+  const s = state.timeLeft % 60;
+  const display = document.getElementById('timerDisplay');
+  display.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  if (state.timeLeft <= 300) display.classList.add('urgent');
+  if (state.timeLeft <= 0) finishExam();
+}
+
+function buildNav() {
+  ['navGrid1', 'navGrid2'].forEach(gridId => {
+    const grid = document.getElementById(gridId);
+    const subj = gridId === 'navGrid1' ? 1 : 2;
+    QUESTIONS.forEach((q, i) => {
+      if (q.subj !== subj) return;
+      const btn = document.createElement('button');
+      btn.dataset.idx = i;
+      btn.textContent = q.id;
+      btn.onclick = () => showQuestion(i);
+      grid.appendChild(btn);
+    });
+  });
+  updateNav();
+}
+
+function updateNav() {
+  document.querySelectorAll('.nav-grid button').forEach(btn => {
+    const idx = parseInt(btn.dataset.idx);
+    const q = QUESTIONS[idx];
+    btn.className = '';
+    if (idx === state.currentIdx) btn.classList.add('current');
+    if (state.answers[q.id] !== undefined) btn.classList.add('answered');
+    if (state.marked[q.id]) btn.classList.add('marked');
+    if (state.finished) {
+      const ans = state.answers[q.id];
+      if (ans !== undefined) {
+        btn.classList.remove('answered', 'marked', 'current');
+        btn.classList.add(ans === q.correct ? 'review-correct' : 'review-wrong');
+      }
+    }
+  });
+}
+
+function showQuestion(idx) {
+  if (state.finished) return;
+  state.currentIdx = idx;
+  const q = QUESTIONS[idx];
+  const area = document.getElementById('questionArea');
+
+  const subjName = q.subj === 1 ? '科目一：人工智慧基礎概論' : '科目二：生成式 AI 應用與規劃';
+  document.getElementById('headerSubject').textContent = subjName;
+
+  let optsHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
+  q.opts.forEach((opt, oi) => {
+    const sel = state.answers[q.id] === oi ? 'selected' : '';
+    optsHTML += `<button class="${sel}" data-oi="${oi}" onclick="selectOption(${idx}, ${oi})">
+      <span class="label">${labels[oi]}.</span>${opt}
+    </button>`;
+  });
+
+  const isMarked = state.marked[q.id];
+  area.innerHTML = `
+    <div class="q-number">
+      第 ${q.id} 題（${subjName}）
+      <span class="mark-badge" id="markBadge" style="display:${isMarked?'inline':'none'}">★ 標記</span>
+    </div>
+    <div class="q-stem">${q.stem}</div>
+    <div class="q-opts">${optsHTML}</div>
+    <div class="q-actions">
+      <button class="btn-prev-next" onclick="goQuestion(-1)" ${idx === 0 ? 'disabled' : ''}>◀ 上一題</button>
+      <button class="btn-prev-next" onclick="goQuestion(1)" ${idx === QUESTIONS.length-1 ? 'disabled' : ''}>下一題 ▶</button>
+      <button class="btn-mark ${isMarked?'marked':''}" onclick="toggleMark(${idx})">
+        ${isMarked ? '★ 取消標記' : '☆ 標記待討論'}
+      </button>
+      <button class="btn-submit" onclick="finishExam()">📮 交卷</button>
+    </div>
+    <div class="q-review" id="qReview"></div>
+  `;
+  updateNav();
+}
+
+function selectOption(qIdx, oi) {
+  if (state.finished) return;
+  const q = QUESTIONS[qIdx];
+  state.answers[q.id] = oi;
+  // re-render
+  showQuestion(state.currentIdx);
+}
+
+function goQuestion(delta) {
+  const newIdx = state.currentIdx + delta;
+  if (newIdx >= 0 && newIdx < QUESTIONS.length) {
+    showQuestion(newIdx);
+  }
+}
+
+function toggleMark(idx) {
+  const q = QUESTIONS[idx];
+  state.marked[q.id] = !state.marked[q.id];
+  showQuestion(idx);
+}
+
+// ═══════════════════════════════════════════
+// Finish & Results
+// ═══════════════════════════════════════════
+
+function finishExam() {
+  if (state.finished) return;
+  if (!confirm('確定要交卷嗎？未作答的題目將視為錯誤。')) return;
+
+  state.finished = true;
+  clearInterval(state.timerId);
+
+  // Calculate scores
+  let sub1total = 0, sub1correct = 0;
+  let sub2total = 0, sub2correct = 0;
+
+  QUESTIONS.forEach(q => {
+    if (q.subj === 1) {
+      sub1total++;
+      if (state.answers[q.id] === q.correct) sub1correct++;
+    } else {
+      sub2total++;
+      if (state.answers[q.id] === q.correct) sub2correct++;
+    }
+  });
+
+  const sub1Score = Math.round((sub1correct / sub1total) * 100);
+  const sub2Score = Math.round((sub2correct / sub2total) * 100);
+  const avg = Math.round((sub1Score + sub2Score) / 2);
+  const passed = avg >= 70 && sub1Score >= 60 && sub2Score >= 60;
+
+  // Hide exam, show results
+  document.getElementById('exam').style.display = 'none';
+  const results = document.getElementById('results');
+  results.style.display = 'block';
+
+  document.getElementById('resultPassFail').textContent = passed ? '🎉 通過！' : '❌ 未通過';
+  document.getElementById('resultPassFail').className = passed ? 'pass' : 'fail';
+  document.getElementById('rTotal').textContent = avg + '分';
+  document.getElementById('rSub1').textContent = sub1Score + '分';
+  document.getElementById('rSub2').textContent = sub2Score + '分';
+
+  // Detail table
+  let detailHTML = '<table><tr><th>科目</th><th>答對/總數</th><th>得分</th><th>及格標準</th><th>結果</th></tr>';
+  detailHTML += `<tr><td>科目一</td><td>${sub1correct}/${sub1total}</td><td>${sub1Score}分</td><td>≥60分</td><td>${sub1Score>=60?'✅':'❌'}</td></tr>`;
+  detailHTML += `<tr><td>科目二</td><td>${sub2correct}/${sub2total}</td><td>${sub2Score}分</td><td>≥60分</td><td>${sub2Score>=60?'✅':'❌'}</td></tr>`;
+  detailHTML += `<tr><td><strong>總平均</strong></td><td>${sub1correct+sub2correct}/${sub1total+sub2total}</td><td><strong>${avg}分</strong></td><td>≥70分</td><td><strong>${passed?'✅':'❌'}</strong></td></tr>`;
+  detailHTML += '</table>';
+  document.getElementById('scoreDetail').innerHTML = detailHTML;
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ═══════════════════════════════════════════
+// Review mode
+// ═══════════════════════════════════════════
+
+function showReview() {
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('exam').style.display = 'block';
+  document.querySelector('.timer').textContent = '00:00';
+
+  // Remove header subject tag for review
+  document.getElementById('headerSubject').textContent = '📋 檢討模式';
+
+  // Show all questions in review mode
+  renderAllQuestionsForReview();
+}
+
+function renderAllQuestionsForReview() {
+  const area = document.getElementById('questionArea');
+  const nav = document.querySelector('.nav-panel');
+  nav.style.display = 'none';
+
+  let html = '<div style="margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap;">';
+  html += '<button onclick="backToResults()" style="padding: 8px 20px; border-radius: 8px; border: 1px solid var(--gray-200); background: #fff; cursor: pointer; font-size: 14px;">◀ 返回成績</button>';
+  html += '<button onclick="location.reload()" style="padding: 8px 20px; border-radius: 8px; border: 1px solid var(--gray-200); background: #fff; cursor: pointer; font-size: 14px;">🔄 重新測驗</button>';
+  html += '</div>';
+
+  const labels = ['A', 'B', 'C', 'D'];
+  QUESTIONS.forEach((q) => {
+    const userAns = state.answers[q.id];
+    const isCorrect = userAns === q.correct;
+    const subjName = q.subj === 1 ? '科目一' : '科目二';
+    const hasAnswer = userAns !== undefined;
+
+    // Build wrong option index list (sorted)
+    const wrongIndices = [0,1,2,3].filter(i => i !== q.correct);
+
+    html += `<div style="background:#fff; border:1px solid var(--gray-200); border-radius:12px; margin-bottom:24px; overflow:hidden;">`;
+    // Header
+    html += `<div style="padding:14px 18px; background:var(--gray-50); border-bottom:1px solid var(--gray-200); font-weight:500; display:flex; gap:8px; align-items:center; font-size:15px;">`;
+    html += `<span style="display:inline-flex; align-items:center; justify-content:center; min-width:28px; height:28px; border-radius:6px; background:${isCorrect?'var(--success)':'var(--danger)'}; color:#fff; font-size:13px; font-weight:600; flex-shrink:0;">${q.id}</span>`;
+    html += `<span style="font-size:12px; color:var(--gray-500); flex-shrink:0;">${subjName}</span>`;
+    html += `<span style="margin-left:auto; font-size:13px; font-weight:600; color:${isCorrect?'var(--success)':'var(--danger)'};">${isCorrect ? '✅ 正確' : '❌ 錯誤'}${!hasAnswer ? '（未作答）' : ''}</span>`;
+    html += `</div>`;
+
+    // Question stem
+    html += `<div style="padding:14px 18px; font-weight:500; border-bottom:1px solid var(--gray-100);">${q.stem}</div>`;
+
+    // Options display
+    html += `<div style="padding:12px 18px; display:flex; flex-direction:column; gap:6px;">`;
+    q.opts.forEach((opt, oi) => {
+      let cls = '';
+      let tag = '';
+      if (oi === q.correct) {
+        cls = 'review-correct';
+        tag = '<span style="float:right;font-size:12px;font-weight:600;color:var(--success);background:#d1fae5;padding:0 8px;border-radius:4px;">正確答案</span>';
+      } else if (oi === userAns && !isCorrect) {
+        cls = 'review-wrong';
+        tag = '<span style="float:right;font-size:12px;font-weight:600;color:var(--danger);background:#fee2e2;padding:0 8px;border-radius:4px;">你的答案</span>';
+      }
+      html += `<div class="q-opts"><button class="${cls}" style="cursor:default;" disabled><span class="label">${labels[oi]}.</span>${opt} ${tag}</button></div>`;
+    });
+    html += `</div>`;
+
+    // Detailed explanation section
+    html += `<div style="padding:0 18px 18px;">`;
+
+    // Correct answer with explanation
+    html += `<div style="background:#ecfdf5; border-radius:8px; padding:12px 14px; margin-top:8px;">`;
+    html += `<div style="font-weight:700; color:var(--success); font-size:14px;">✅ 正確答案：${labels[q.correct]}. ${q.opts[q.correct]}</div>`;
+    html += `<div style="margin-top:6px; color:var(--gray-700); font-size:14px; line-height:1.7;">${q.explain}</div>`;
+    html += `</div>`;
+
+    // Wrong explanations for each incorrect option
+    html += `<div style="margin-top:10px; font-weight:600; font-size:13px; color:var(--gray-700);">❌ 各錯誤選項解析：</div>`;
+    wrongIndices.forEach((wi, i) => {
+      const isUserPick = wi === userAns && !isCorrect;
+      const highlight = isUserPick ? ' style="background:#fef2f2; border-radius:6px; padding:8px 10px; margin-top:6px;"' : ' style="margin-top:6px;"';
+      html += `<div${highlight}>`;
+      html += `<span style="font-weight:600; color:var(--danger);">${isUserPick ? '► ' : ''}❌ ${labels[wi]}.</span> ${q.opts[wi]}`;
+      if (q.wrongs[i]) {
+        html += `<div style="padding-left:14px; margin-top:2px; font-size:13px; color:var(--gray-500);">→ ${q.wrongs[i]}</div>`;
+      }
+      html += `</div>`;
+    });
+
+    // Summary for wrong answers
+    if (!isCorrect && hasAnswer) {
+      html += `<div style="margin-top:12px; padding:10px 14px; background:#fff7ed; border-radius:6px; font-size:13px; color:#92400e; border-left:3px solid var(--warning);">`;
+      html += `<strong>💡 重點提醒：</strong> 你選了 <strong>${labels[userAns]}</strong>，正確答案是 <strong>${labels[q.correct]}</strong>。`;
+      html += ` 錯誤原因：${q.wrongs[wrongIndices.indexOf(userAns)] || '請參考上方說明。'}`;
+      html += `</div>`;
+    } else if (!hasAnswer) {
+      html += `<div style="margin-top:12px; padding:10px 14px; background:#fff7ed; border-radius:6px; font-size:13px; color:#92400e; border-left:3px solid var(--warning);">`;
+      html += `<strong>💡 本題未作答</strong> — 正確答案為 <strong>${labels[q.correct]}</strong>，請熟記相關觀念。</div>`;
+    }
+
+    html += `</div></div>`;
+  });
+
+  area.innerHTML = html;
+  area.scrollIntoView({ behavior: 'smooth' });
+}
+
+function backToResults() {
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('exam').style.display = 'none';
+  document.querySelector('.nav-panel').style.display = '';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Temp text files from PDF extraction
+page*.txt
+
+# OS files
+Thumbs.db
+.DS_Store

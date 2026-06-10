@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPAS AI 應用規劃師（初級）學習指南</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-light: #3b82f6;
+    --primary-dark: #1d4ed8;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-500: #6b7280;
+    --gray-700: #374151;
+    --gray-900: #111827;
+    --sidebar-width: 280px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-900);
+    line-height: 1.8;
+    font-size: 16px;
+  }
+
+  /* ─── Sidebar ─── */
+  .sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--sidebar-width); height: 100vh;
+    background: var(--gray-900);
+    color: #fff;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 24px 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gray-700) transparent;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--gray-500); border-radius: 4px; }
+  .sidebar h2 {
+    font-size: 14px; font-weight: 700;
+    padding: 0 20px 16px;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .sidebar a {
+    display: block;
+    padding: 8px 20px;
+    color: var(--gray-300);
+    text-decoration: none;
+    font-size: 14px;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover, .sidebar a.active {
+    color: #fff;
+    background: rgba(255,255,255,0.06);
+    border-left-color: var(--primary-light);
+  }
+  .sidebar .s2 { padding-left: 36px; font-size: 13px; }
+  .sidebar .s3 { padding-left: 52px; font-size: 12px; color: var(--gray-500); }
+
+  /* ─── Main ─── */
+  .main {
+    margin-left: var(--sidebar-width);
+    padding: 48px 56px;
+    max-width: 900px;
+  }
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding: 24px 20px; }
+    .mobile-nav { display: block !important; }
+  }
+  .mobile-nav { display: none; position: sticky; top: 0; background: var(--gray-900); color: #fff; padding: 12px 16px; z-index: 99; }
+  .mobile-nav select { width: 100%; padding: 8px; border-radius: 6px; font-size: 14px; background: var(--gray-700); color: #fff; border: none; }
+
+  /* ─── Hero ─── */
+  .hero {
+    text-align: center;
+    padding: 48px 0 40px;
+    border-bottom: 2px solid var(--gray-200);
+    margin-bottom: 40px;
+  }
+  .hero h1 { font-size: 32px; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero .badge { display: inline-block; margin-top: 12px; padding: 6px 20px; background: var(--accent); color: #fff; border-radius: 100px; font-size: 14px; font-weight: 600; }
+  .hero .sub { margin-top: 12px; color: var(--gray-500); font-size: 15px; }
+
+  /* ─── Sections ─── */
+  section { margin-bottom: 48px; }
+  section h2 {
+    font-size: 22px; font-weight: 700;
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--primary);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  section h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--primary); color: #fff;
+    font-size: 14px; flex-shrink: 0;
+  }
+  section h3 { font-size: 18px; font-weight: 600; margin: 20px 0 10px; color: var(--primary-dark); }
+  section h4 { font-size: 16px; font-weight: 600; margin: 16px 0 8px; color: var(--gray-700); }
+
+  /* ─── Tables ─── */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; border-radius: 8px; overflow: hidden; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--gray-200); }
+  th { background: var(--gray-100); font-weight: 600; color: var(--gray-700); }
+  tr:hover td { background: var(--gray-100); }
+
+  /* ─── Cards ─── */
+  .card { background: #fff; border-radius: 12px; padding: 20px 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin: 16px 0; border: 1px solid var(--gray-200); }
+  .card.warn { border-left: 4px solid var(--accent); background: #fffbeb; }
+  .card.info { border-left: 4px solid var(--primary); background: #eff6ff; }
+  .card.danger { border-left: 4px solid var(--danger); background: #fef2f2; }
+  .card.success { border-left: 4px solid var(--success); background: #ecfdf5; }
+
+  /* ─── Tags ─── */
+  .tag { display: inline-block; padding: 2px 10px; border-radius: 100px; font-size: 12px; font-weight: 600; }
+  .tag.red { background: #fee2e2; color: #b91c1c; }
+  .tag.green { background: #d1fae5; color: #065f46; }
+  .tag.blue { background: #dbeafe; color: #1e40af; }
+  .tag.yellow { background: #fef3c7; color: #92400e; }
+  .tag.purple { background: #ede9fe; color: #5b21b6; }
+
+  /* ─── Star rating ─── */
+  .stars { color: var(--accent); font-size: 14px; letter-spacing: 2px; }
+
+  /* ─── Resource list ─── */
+  .resource-list { list-style: none; }
+  .resource-list li { padding: 10px 0; border-bottom: 1px solid var(--gray-100); display: flex; align-items: center; gap: 10px; }
+  .resource-list li:last-child { border-bottom: none; }
+  .resource-list a { color: var(--primary); text-decoration: none; font-weight: 500; }
+  .resource-list a:hover { text-decoration: underline; }
+
+  /* ─── Plan table ─── */
+  .plan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 12px; margin: 16px 0; }
+  .plan-card { background: #fff; border: 1px solid var(--gray-200); border-radius: 10px; padding: 16px; }
+  .plan-card .week { font-weight: 700; color: var(--primary); font-size: 14px; }
+  .plan-card .dates { color: var(--gray-500); font-size: 12px; }
+  .plan-card ul { margin-top: 8px; padding-left: 16px; font-size: 13px; }
+  .plan-card ul li { margin-bottom: 4px; }
+
+  /* ─── Checklist ─── */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li { padding: 6px 0; display: flex; align-items: flex-start; gap: 8px; font-size: 14px; }
+  .checklist li::before { content: "☐"; color: var(--primary); font-weight: 700; font-size: 16px; }
+
+  /* ─── Keyword cloud ─── */
+  .keyword-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .keyword-cloud span {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 100px;
+    background: #fff;
+    border: 1px solid var(--gray-200);
+    font-size: 13px;
+    color: var(--gray-700);
+    transition: all 0.15s;
+  }
+  .keyword-cloud span:hover { border-color: var(--primary); color: var(--primary); box-shadow: 0 2px 8px rgba(37,99,235,0.12); }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 24px; }
+    .main { padding: 16px; }
+    table { font-size: 13px; }
+    th, td { padding: 6px 8px; }
+    .plan-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ─── Tooltip ─── */
+  .tooltip-term {
+    color: var(--primary-dark);
+    border-bottom: 1px dashed var(--primary-light);
+    cursor: help;
+    position: relative;
+    font-weight: 500;
+  }
+  .tooltip-box {
+    position: fixed;
+    z-index: 9999;
+    background: var(--gray-900);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 340px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .tooltip-box.show { opacity: 1; }
+  .tooltip-box::after {
+    content: '';
+    position: absolute; top: -6px; left: 16px;
+    width: 0; height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 6px solid var(--gray-900);
+  }
+
+  /* ─── Print ─── */
+  @media print {
+    .sidebar, .mobile-nav { display: none; }
+    .main { margin-left: 0; padding: 20px; }
+    .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── Sidebar ─── -->
+<nav class="sidebar" id="sidebar">
+  <h2>📋 學習指南</h2>
+  <a href="#info">一、證照基本資訊</a>
+  <a href="#schedule" class="s2">二、考試時程</a>
+  <a href="#subjects" class="s2">三、考試科目</a>
+  <a href="#trends" class="s2">四、2026 趨勢</a>
+  <a href="#focus1" class="s2">五、科目一重點</a>
+  <a href="#l111" class="s3">L111 AI 概念</a>
+  <a href="#l112" class="s3">L112 資料處理</a>
+  <a href="#l113" class="s3">L113 機器學習</a>
+  <a href="#l114" class="s3">L114 鑑別式 vs 生成式</a>
+  <a href="#focus2" class="s2">六、科目二重點</a>
+  <a href="#l121" class="s3">L121 No/Low Code</a>
+  <a href="#l122" class="s3">L122 GenAI 工具</a>
+  <a href="#l123" class="s3">L123 導入評估</a>
+  <a href="#new" class="s2">2026 新增重點</a>
+  <a href="#resources" class="s2">七、學習資源</a>
+  <a href="#plan" class="s2">八、讀書計畫</a>
+  <a href="#tips" class="s2">九、考試技巧</a>
+</nav>
+
+<!-- ─── Mobile Nav ─── -->
+<div class="mobile-nav">
+  <select onchange="document.getElementById(this.value).scrollIntoView({behavior:'smooth'})">
+    <option value="">— 目錄 —</option>
+    <option value="info">一、證照基本資訊</option>
+    <option value="schedule">二、考試時程</option>
+    <option value="subjects">三、考試科目</option>
+    <option value="trends">四、2026 趨勢</option>
+    <option value="focus1">五、科目一重點</option>
+    <option value="focus2">六、科目二重點</option>
+    <option value="new">2026 新增重點</option>
+    <option value="resources">七、學習資源</option>
+    <option value="plan">八、讀書計畫</option>
+    <option value="tips">九、考試技巧</option>
+  </select>
+</div>
+
+<!-- ─── Main ─── -->
+<div class="main">
+
+<div class="hero">
+  <h1>iPAS AI 應用規劃師<br>初級 學習指南</h1>
+  <div class="badge">🎯 目標：115/08/15（六）</div>
+  <div class="sub">準備期間 2026/05/29 → 08/15 ｜ 約 11 週</div>
+</div>
+
+<!-- ═══ 一 ═══ -->
+<section id="info">
+<h2><span class="num">一</span>證照基本資訊</h2>
+<table>
+  <tr><th>項目</th><th>內容</th></tr>
+  <tr><td>全名</td><td>iPAS AI 應用規劃師（經濟部產業人才能力鑑定）</td></tr>
+  <tr><td>主辦 / 執行</td><td>經濟部產業發展署 / 工研院產業學院</td></tr>
+  <tr><td>級等</td><td>初級（你考的是初級）</td></tr>
+  <tr><td>考試方式</td><td>電腦測驗，全部四選一選擇題</td></tr>
+  <tr><td>獲證條件</td><td>平均 ≥ 70 分，且每科 ≥ 60 分；或各科皆 ≥ 70 分</td></tr>
+  <tr><td>費用</td><td>初次 800 元/科 ｜ 舊生 600 元/科</td></tr>
+</table>
+</section>
+
+<!-- ═══ 二 ═══ -->
+<section id="schedule">
+<h2><span class="num">二</span>考試時程</h2>
+<div class="card danger">
+  <strong>⚠️ 報名截止：115/07/08 中午 12:00</strong> — 切勿錯過！
+</div>
+<table>
+  <tr><th>項目</th><th>日期</th></tr>
+  <tr><td>報名期間</td><td>115/04/11 ~ 115/07/08 中午 12:00</td></tr>
+  <tr><td>考試日期</td><td><strong>115/08/15（六）</strong></td></tr>
+  <tr><td>成績公告</td><td>考後約 30 天</td></tr>
+  <tr><td>報名網址</td><td><a href="https://reg.ipas.org.tw/" target="_blank">reg.ipas.org.tw</a></td></tr>
+</table>
+</section>
+
+<!-- ═══ 三 ═══ -->
+<section id="subjects">
+<h2><span class="num">三</span>考試科目與評鑑內容</h2>
+
+<h3>科目一：人工智慧基礎概論</h3>
+<table>
+  <tr><th>主題</th><th>評鑑內容</th><th>權重</th></tr>
+  <tr><td>L111 人工智慧概念</td><td>AI 定義與分類、AI 治理概念</td><td><span class="stars">★★★★</span></td></tr>
+  <tr><td>L112 資料處理與分析概念</td><td>資料基本概念與來源、整理與分析流程、資料隱私與安全</td><td><span class="stars">★★★</span></td></tr>
+  <tr><td>L113 機器學習概念</td><td>ML 基本原理、常見 ML 模型</td><td><span class="stars">★★★★★</span></td></tr>
+  <tr><td>L114 鑑別式 AI 與生成式 AI 概念</td><td>基本原理、整合應用</td><td><span class="stars">★★★★</span></td></tr>
+</table>
+
+<h3>科目二：生成式 AI 應用與規劃</h3>
+<table>
+  <tr><th>主題</th><th>評鑑內容</th><th>權重</th></tr>
+  <tr><td>L121 No Code / Low Code 概念</td><td>基本概念、優勢與限制</td><td><span class="stars">★★★</span></td></tr>
+  <tr><td>L122 生成式 AI 應用領域與工具使用</td><td>應用領域、常見工具、善用技巧</td><td><span class="stars">★★★★</span></td></tr>
+  <tr><td>L123 生成式 AI 導入評估規劃</td><td>導入評估、導入規劃、風險管理</td><td><span class="stars">★★★★★</span></td></tr>
+</table>
+</section>
+
+<!-- ═══ 四 ═══ -->
+<section id="trends">
+<h2><span class="num">四</span>2026 年考試趨勢</h2>
+
+<div class="card warn">
+  <strong>🚨 核心變化：從「工具理解」→「導入規劃能力」</strong><br>
+  情境題與法規題大幅增加，不再只考名詞定義！
+</div>
+
+<h3>1. AI 治理與法規正式入題</h3>
+<p>《<span class="tooltip-term" data-tip="台灣於 2025 年底通過、2026/1/14 生效的 AI 基礎法規，明定 AI 定義、主管機關（國科會）及七大基本原則，是 iPAS 考試法規題的重要命題來源。">人工智慧基本法</span>》2026/1/14 生效，三大必考點：</p>
+<table>
+  <tr><th>考點</th><th>重點</th><th>陷阱提示</th></tr>
+  <tr><td>主管機關</td><td><strong>國科會</strong></td><td>❌ 不是數發部！</td></tr>
+  <tr><td>AI 定義</td><td>須具備自主運行能力</td><td>❌ Rule-based 不算 AI</td></tr>
+  <tr><td>七大原則</td><td>永人隱資透公問</td><td>口訣背熟！</td></tr>
+</table>
+
+<div class="card info">
+  <strong>📌 AI 基本法七大原則（口訣：永人隱資透公問）</strong><br>
+  ① 永續發展 ② 人類自主 ③ 隱私保護 ④ 資安安全<br>
+  ⑤ 透明可解釋 ⑥ 公平不歧視 ⑦ 問責機制<br>
+  <em>核心精神：Human-in-the-loop（AI 不可完全取代人類決策）</em>
+</div>
+
+<h3>2. 三份必讀文件</h3>
+<p><span class="tooltip-term" data-tip="數位發展部發布的 AI 實務導入指南，涵蓋 AI 導入評估四大面向（技術/法規/組織/效益），是情境題的重要命題來源。">《公部門人工智慧應用參考手冊》</span></p>
+<table>
+  <tr><th>文件</th><th>重要性</th><th>說明</th></tr>
+  <tr><td>《人工智慧基本法》</td><td><span class="tag red">必讀</span></td><td>法規題命題核心</td></tr>
+  <tr><td>《公部門人工智慧應用參考手冊》（數發部）</td><td><span class="tag yellow">高</span></td><td>導入評估情境題來源</td></tr>
+  <tr><td>《AI 應用規劃師評鑑內容範圍 11502 更新版》</td><td><span class="tag red">必讀</span></td><td>官方最新考綱</td></tr>
+</table>
+</section>
+
+<!-- ═══ 五 ═══ -->
+<section id="focus1">
+<h2><span class="num">五</span>科目一重點整理</h2>
+
+<h3 id="l111">L111 人工智慧概念</h3>
+<div class="card">
+  <strong>AI 分類</strong><br>
+  分析型 AI（洞察模式）→ 弱 AI（單一任務）→ 強 AI（通用，尚未實現）→ 超 AI（理論）<br><br>
+  <strong><span class="tooltip-term" data-tip="歐盟《人工智慧法案》，全球首部全面監管 AI 的法規，依風險程度分為四級：不可接受風險、高風險、有限風險、極小風險。">EU AI Act</span> 風險分級</strong><br>
+  不可接受風險 → 高風險 → 有限風險 → 極小風險
+</div>
+
+<h3 id="l112">L112 資料處理與分析概念</h3>
+<div class="card">
+  <strong>資料處理流程</strong><br>
+  收集 → 清理 → 轉換 → 分析 → 視覺化<br><br>
+  <strong>資料品質四大維度</strong><br>
+  完整性、一致性、準確性、時效性<br><br>
+  <strong>重點技術</strong><br>
+  <span class="tooltip-term" data-tip="一種分散式機器學習方法，各機構在本地訓練模型，只回傳模型參數（權重/梯度）而不傳送原始資料，達到保護隱私又能協作訓練的目的。">聯邦學習（Federated Learning）</span>：本地訓練、只傳參數、保護隱私
+</div>
+
+<h3 id="l113">L113 機器學習概念</h3>
+<div class="card">
+  <table>
+    <tr><th>學習類型</th><th>說明</th><th>常見演算法</th></tr>
+    <tr><td>監督式學習</td><td>有標籤資料</td><td>線性迴歸、邏輯迴歸、決策樹、隨機森林、SVM</td></tr>
+    <tr><td>非監督式學習</td><td>無標籤資料</td><td>K-Means、DBSCAN、PCA</td></tr>
+    <tr><td>強化學習</td><td>獎勵機制</td><td>Q-Learning、Deep Q-Learning</td></tr>
+  </table>
+</div>
+
+<div class="card info">
+  <strong>📊 評估指標</strong><br>
+  • 分類：<span class="tooltip-term" data-tip="精確率（Precision）與召回率（Recall）的調和平均，適用於不平衡資料集的模型評估。">F1-Score</span>、混淆矩陣<br>
+  • 迴歸：<span class="tooltip-term" data-tip="Mean Squared Error（均方誤差），計算預測值與真實值差距的平方平均，是迴歸最常用的損失函數。">MSE</span>、MAE、R²<br>
+  • 記法：分類用 <span class="tooltip-term" data-tip="交叉熵損失，用於分類任務，衡量預測機率分佈與真實標籤之間的差異。">Cross Entropy</span>，迴歸用 MSE
+</div>
+
+<h3 id="l114">L114 鑑別式 AI vs 生成式 AI</h3>
+<table>
+  <tr><th></th><th>鑑別式 AI</th><th>生成式 AI</th></tr>
+  <tr><td>目標</td><td>學習決策邊界</td><td>學習數據分佈</td></tr>
+  <tr><td>任務</td><td>分類、預測</td><td>生成新內容</td></tr>
+  <tr><td>例子</td><td>圖像分類、垃圾郵件偵測</td><td>ChatGPT、DALL·E</td></tr>
+  <tr><td>整合</td><td colspan="2">GAN、RAG（檢索增強生成）</td></tr>
+</table>
+</section>
+
+<!-- ═══ 六 ═══ -->
+<section id="focus2">
+<h2><span class="num">六</span>科目二重點整理</h2>
+
+<h3 id="l121">L121 No Code / Low Code</h3>
+<table>
+  <tr><th></th><th>No Code</th><th>Low Code</th></tr>
+  <tr><td>程式需求</td><td>完全不用寫</td><td>少量程式碼</td></tr>
+  <tr><td>目標用戶</td><td>非技術人員</td><td>開發者 +  citizen developer</td></tr>
+  <tr><td>優勢</td><td colspan="2">降低門檻、加速開發、降低成本</td></tr>
+  <tr><td>限制</td><td colspan="2">靈活性受限、客製化困難</td></tr>
+</table>
+
+<h3 id="l122">L122 生成式 AI 工具與應用</h3>
+<table>
+  <tr><th>領域</th><th>工具</th></tr>
+  <tr><td>文字生成</td><td>ChatGPT、Claude、Gemini</td></tr>
+  <tr><td>圖像生成</td><td>Midjourney、DALL·E 3、Stable Diffusion</td></tr>
+  <tr><td>程式碼</td><td>GitHub Copilot、Cursor</td></tr>
+  <tr><td>影片生成</td><td>Sora、Runway</td></tr>
+  <tr><td>音樂</td><td>Suno、ElevenLabs</td></tr>
+</table>
+
+<h3 id="l123">L123 生成式 AI 導入評估規劃</h3>
+<div class="card success">
+  <strong>✅ 導入評估四大面向</strong>
+  <ol style="margin-top:8px;padding-left:20px;">
+    <li><strong>技術</strong>：基礎設施、資料品質、模型選擇</li>
+    <li><strong>法規</strong>：合規性、個資保護、AI 治理</li>
+    <li><strong>組織</strong>：人才、變革管理、跨部門協作</li>
+    <li><strong>效益</strong>：ROI、KPI、成本效益分析</li>
+  </ol>
+</div>
+
+<div class="card danger">
+  <strong>🚨 主要風險</strong><br>
+  • <span class="tooltip-term" data-tip="AI 系統因訓練資料或演算法設計而產生的系統性偏差，可能導致對特定群體的不公平對待。">偏見與公平性</span>（訓練資料中的歷史偏見可能被放大）<br>
+  • <span class="tooltip-term" data-tip="LLM 生成看似流暢合理但實際上錯誤的內容，原因是模型本質是「預測下一個詞」而非「理解事實」。">幻覺（Hallucination）</span>：看似合理但錯誤的輸出<br>
+  • 資料隱私洩漏<br>
+  • <span class="tooltip-term" data-tip="透過精心設計的提示詞來繞過 AI 模型的安全限制，使其執行非預期行為的攻擊手法。">Prompt Injection</span> 攻擊<br>
+  • Vendor Lock-in 依賴風險
+</div>
+</section>
+
+<!-- ═══ 2026 新增重點 ═══ -->
+<section id="new">
+<h2><span class="num">✦</span>2026 年新增重點（高機率出題）</h2>
+<p style="margin-bottom:12px;color:var(--gray-500);">根據 115/03 及 115/05 考試回報，以下主題務必掌握：</p>
+<div class="keyword-cloud">
+  <span class="tooltip-term" data-tip="AI 代理，能自主規劃任務、調用工具、執行多步驟操作，不需人類每一步指示。">Agentic AI</span>
+  <span class="tooltip-term" data-tip="Model Context Protocol，AI 模型與外部工具的通訊協議：AI Host → MCP Client → MCP Server。">MCP 資料流</span>
+  <span class="tooltip-term" data-tip="Retrieval-Augmented Generation，檢索增強生成，結合外部知識庫的 LLM 架構。">RAG</span>
+  <span class="tooltip-term" data-tip="Low-Rank Adaptation，高效微調技術，只需訓練少量參數即可適應新任務。">LoRA</span>
+  <span class="tooltip-term" data-tip="各機構本地訓練，只傳參數不傳資料，保護隱私的協作學習方式。">聯邦學習</span>
+  <span class="tooltip-term" data-tip="模型學習新任務後忘記舊知識的現象。">災難性遺忘</span>
+  <span class="tooltip-term" data-tip="描述任務步驟與工具關係的圖結構，讓 Agent 進行多步推理。">Solution Graph</span>
+  <span class="tooltip-term" data-tip="將知識圖譜或節點關聯融入提示文字，提升模型推理一致性。">Graph Prompting</span>
+  <span class="tooltip-term" data-tip="用多個向量表示同一概念的不同語意面向，提升 RAG 檢索精準度。">Multi-Vector</span>
+  <span class="tooltip-term" data-tip="Automated Prompt Engineering，模型自動生成、測試、優化提示詞。">APE</span>
+  <span class="tooltip-term" data-tip="Massive Multitask Language Understanding，57 學科領域的 LLM 評測基準。">MMLU</span>
+  <span>GSM8K</span> <span>C-Eval</span>
+  <span class="tooltip-term" data-tip="監管機構提供的有限範圍測試環境，讓創新技術在監管豁免下實驗。">監理沙盒</span>
+  <span class="tooltip-term" data-tip="人類在迴路中，AI 保留人類最終決策權，尤其在高風險領域。">Human-in-the-loop</span>
+  <span class="tooltip-term" data-tip="Variational Autoencoder，變分自編碼器，一種生成模型。">VAE</span>
+  <span class="tooltip-term" data-tip="一種強化學習演算法，透過 Q-Table 記錄狀態-動作價值來學習最佳策略。">Q-Learning</span>
+  <span class="tooltip-term" data-tip="使用神經網路取代 Q-Table 的強化學習演算法，可處理高維度狀態空間。">Deep Q-Learning</span>
+</div>
+</section>
+
+<!-- ═══ 七 ═══ -->
+<section id="resources">
+<h2><span class="num">七</span>學習資源</h2>
+
+<h3>📄 官方學習指引（必讀）</h3>
+<ul class="resource-list">
+  <li>📘 <a href="https://www.ipas.org.tw/api/proxy/uploads/certification_resource/bf93f438f7be48d295c1b40a34d79f3d/AI應用規劃師(初級)-學習指引-科目1_人工智慧基礎概論1141203_20251222172144.pdf" target="_blank">初級-科目1 學習指引</a> <span class="tag red">必讀</span></li>
+  <li>📘 <a href="https://www.ipas.org.tw/api/proxy/uploads/certification_resource/bf93f438f7be48d295c1b40a34d79f3d/AI應用規劃師(初級)-學習指引-科目2_生成式AI應用與規劃114123_20251222172159.pdf" target="_blank">初級-科目2 學習指引</a> <span class="tag red">必讀</span></li>
+  <li>📘 <a href="https://www.ipas.org.tw/api/proxy/uploads/certification_resource/bf93f438f7be48d295c1b40a34d79f3d/AI應用規劃師(初級)學習指引勘誤表11404_20251222101819.pdf" target="_blank">初級學習指引勘誤表</a></li>
+</ul>
+
+<h3>📝 歷屆考題（必做）</h3>
+<ul class="resource-list">
+  <li>📄 <a href="https://www.ipas.org.tw/api/proxy/uploads/certification_resource/bf93f438f7be48d295c1b40a34d79f3d/114年第四梯次初級AI應用規劃師第一科人工智慧基礎概論(當次試題公告114.11.20).pdf" target="_blank">114年第四梯次 科目1</a></li>
+  <li>📄 <a href="https://www.ipas.org.tw/api/proxy/uploads/certification_resource/bf93f438f7be48d295c1b40a34d79f3d/114年第四梯次初級AI應用規劃師第二科生成式AI應用與規劃(當次試題公告114.11.20).pdf" target="_blank">114年第四梯次 科目2</a></li>
+  <li>📄 <a href="https://www.ipas.org.tw/api/proxy/uploads/certification_resource/bf93f438f7be48d295c1b40a34d79f3d/115年第一次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題.pdf" target="_blank">115年第一次 科目1</a></li>
+  <li>📄 <a href="https://www.ipas.org.tw/api/proxy/uploads/certification_resource/bf93f438f7be48d295c1b40a34d79f3d/115年第一次初級AI應用規劃師_第二科_生成式AI應用與規劃_公告試題.pdf" target="_blank">115年第一次 科目2</a></li>
+</ul>
+
+<h3>🔗 外部資源</h3>
+<ul class="resource-list">
+  <li>🌐 <a href="https://www.ipas.org.tw/certification/AIAP/exam-info" target="_blank">iPAS 官方考試資訊</a></li>
+  <li>🌐 <a href="https://aimfg.org.tw/" target="_blank">製造業AI升級引擎</a> — AI 導入指引、工具庫</li>
+  <li>🌐 <a href="https://aiterms.tw/ipas/past-exams/" target="_blank">AITerms.tw 題庫</a> — 860 題練習</li>
+  <li>🌐 <a href="https://www.facebook.com/groups/565378679753294/" target="_blank">FB 社團：iPAS AI 考試準備</a></li>
+</ul>
+</section>
+
+<!-- ═══ 八 ═══ -->
+<section id="plan">
+<h2><span class="num">八</span>11 週讀書計畫</h2>
+<p style="color:var(--gray-500);margin-bottom:16px;">05/29 → 08/15，共 11 週</p>
+
+<div class="plan-grid">
+  <div class="plan-card">
+    <div class="week">第 1-2 週</div>
+    <div class="dates">05/29 - 06/11</div>
+    <div class="tag blue">基礎建立</div>
+    <ul>
+      <li>讀完科目1學習指引</li>
+      <li>讀《AI 基本法》全文</li>
+      <li>每天 30 分鐘熟悉 AI 名詞</li>
+    </ul>
+  </div>
+  <div class="plan-card">
+    <div class="week">第 3-4 週</div>
+    <div class="dates">06/12 - 06/25</div>
+    <div class="tag green">科目二攻堅</div>
+    <ul>
+      <li>讀完科目2學習指引</li>
+      <li>讀《公部門AI應用手冊》</li>
+      <li>實際操作 ChatGPT/Claude</li>
+    </ul>
+  </div>
+  <div class="plan-card">
+    <div class="week">第 5-6 週</div>
+    <div class="dates">06/26 - 07/09</div>
+    <div class="tag yellow">考古題</div>
+    <ul>
+      <li>做完 4 份官方考古題</li>
+      <li>建立錯題本</li>
+      <li>複習新名詞（Agentic AI 等）</li>
+    </ul>
+  </div>
+  <div class="plan-card">
+    <div class="week">第 7-8 週</div>
+    <div class="dates">07/10 - 07/23</div>
+    <div class="tag purple">模測＋強化</div>
+    <ul>
+      <li>做題庫本 30 題</li>
+      <li>針對弱點回頭讀指引</li>
+      <li>請 AI 生成弱點模擬題</li>
+    </ul>
+  </div>
+  <div class="plan-card">
+    <div class="week">第 9-10 週</div>
+    <div class="dates">07/24 - 08/07</div>
+    <div class="tag purple">總複習</div>
+    <ul>
+      <li>快速掃過所有重點</li>
+      <li>背熟 AI 基本法七大原則</li>
+      <li>練習情境題</li>
+    </ul>
+  </div>
+  <div class="plan-card">
+    <div class="week">第 11 週</div>
+    <div class="dates">08/08 - 08/14</div>
+    <div class="tag red">衝刺</div>
+    <ul>
+      <li>重做錯題</li>
+      <li>閃卡複習專有名詞</li>
+      <li>計時模擬考</li>
+    </ul>
+  </div>
+</div>
+
+<ul class="checklist">
+  <li>報名截止：<strong>07/08</strong> — 先報名再安心讀書</li>
+  <li>考前 10 天：上官網查詢座位</li>
+  <li>考試當天：帶身分證件＋報名確認</li>
+</ul>
+</section>
+
+<!-- ═══ 九 ═══ -->
+<section id="tips">
+<h2><span class="num">九</span>考試技巧</h2>
+<div class="card info">
+  <ol style="padding-left:20px;">
+    <li><strong>情境題是關鍵</strong> — 近幾次考試情境題比例大增，別只背定義，要理解「為什麼」</li>
+    <li><strong>刪去法</strong> — 四選一先刪掉兩個明顯錯的，提高命中率</li>
+    <li><strong>注意陷阱選項</strong>
+      <ul>
+        <li>「數發部」vs「國科會」（AI 基本法主管機關）</li>
+        <li>「Rule-based」不算 AI</li>
+        <li>「Cross Entropy」分類用，「MSE」迴歸用</li>
+      </ul>
+    </li>
+    <li><strong>時間分配</strong> — 平均每題 1-1.5 分鐘，不會的先跳過</li>
+    <li><strong>兩科都要過</strong> — 平均 70 分且每科 ≥ 60 分，不要偏廢</li>
+  </ol>
+</div>
+</section>
+
+<div style="text-align:center;padding:40px 0 20px;color:var(--gray-500);font-size:14px;">
+  📂 同目錄還有 <a href="iPAS_AI_應用規劃師_題庫本.html" style="color:var(--primary);">互動題庫本</a> 可做練習<br>
+  祝考試順利！🎯
+</div>
+
+</div>
+
+<!-- Tooltip -->
+<div class="tooltip-box" id="tooltip"></div>
+
+<script>
+// Tooltip system
+const tip = document.getElementById('tooltip');
+document.querySelectorAll('.tooltip-term').forEach(el => {
+  el.addEventListener('mouseenter', function(e) {
+    tip.textContent = this.dataset.tip;
+    tip.classList.add('show');
+    const rect = this.getBoundingClientRect();
+    tip.style.left = Math.min(rect.left, window.innerWidth - 360) + 'px';
+    tip.style.top = (rect.bottom + 8) + 'px';
+  });
+  el.addEventListener('mouseleave', function() { tip.classList.remove('show'); });
+  el.addEventListener('mousemove', function() {
+    const rect = this.getBoundingClientRect();
+    tip.style.left = Math.min(rect.left, window.innerWidth - 360) + 'px';
+    tip.style.top = (rect.bottom + 8) + 'px';
+  });
+});
+</script>
+</body>
+</html>
