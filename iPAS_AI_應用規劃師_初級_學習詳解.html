@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPAS AI 應用規劃師 — 名詞詳解</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-light: #3b82f6;
+    --primary-dark: #1d4ed8;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --danger: #ef4444;
+    --danger-bg: #fee2e2;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-500: #6b7280;
+    --gray-700: #374151;
+    --gray-900: #111827;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-900);
+    line-height: 1.8;
+    font-size: 16px;
+  }
+
+  .top-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--gray-900); color: #fff;
+    padding: 10px 24px;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .top-bar a { color: var(--primary-light); text-decoration: none; font-size: 14px; }
+  .top-bar a:hover { text-decoration: underline; }
+  .top-bar .spacer { flex: 1; }
+  .top-bar h1 { font-size: 16px; font-weight: 700; }
+
+  .main { max-width: 900px; margin: 0 auto; padding: 32px 24px 80px; }
+  @media (max-width: 600px) { .main { padding: 16px 12px 40px; } }
+
+  /* ─── Section ─── */
+  .section-title {
+    font-size: 22px; font-weight: 700;
+    padding-bottom: 8px; border-bottom: 3px solid var(--primary);
+    margin: 40px 0 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--primary); color: #fff;
+    font-size: 14px; flex-shrink: 0;
+  }
+  .section-sub {
+    font-size: 16px; font-weight: 700; color: var(--primary-dark);
+    margin: 28px 0 12px;
+    padding-left: 12px; border-left: 4px solid var(--primary);
+  }
+
+  /* ─── Term Card ─── */
+  .term-card {
+    background: #fff;
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .term-card .term-header {
+    padding: 12px 18px;
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200);
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .term-card .term-name {
+    font-weight: 700; font-size: 16px; color: var(--gray-900);
+  }
+  .term-card .term-en {
+    font-size: 13px; color: var(--gray-500); font-weight: 400;
+  }
+  .term-card .term-tag {
+    padding: 1px 10px; border-radius: 100px; font-size: 11px; font-weight: 600;
+  }
+  .term-tag.hot { background: #fee2e2; color: #b91c1c; }
+  .term-tag.normal { background: #dbeafe; color: #1e40af; }
+  .term-tag.info { background: #d1fae5; color: #065f46; }
+
+  .term-card .term-body { padding: 14px 18px; }
+  .term-card .term-body p { margin-bottom: 8px; font-size: 14px; }
+  .term-card .term-body p:last-child { margin-bottom: 0; }
+  .term-card .term-body strong { color: var(--gray-900); }
+  .term-card .term-example {
+    padding: 8px 14px; background: #fffbeb; border-radius: 6px;
+    font-size: 13px; margin-top: 8px; border-left: 3px solid var(--accent);
+  }
+  .term-card .term-trap {
+    padding: 8px 14px; background: var(--danger-bg); border-radius: 6px;
+    font-size: 13px; margin-top: 8px; border-left: 3px solid var(--danger);
+  }
+  .term-card .term-compare {
+    padding: 8px 14px; background: #eff6ff; border-radius: 6px;
+    font-size: 13px; margin-top: 8px; border-left: 3px solid var(--primary);
+  }
+
+  .back-link {
+    display: inline-block; margin-bottom: 20px;
+    color: var(--primary); text-decoration: none; font-size: 14px;
+  }
+  .back-link:hover { text-decoration: underline; }
+
+  @media (max-width: 600px) {
+    .term-card .term-header { flex-direction: column; align-items: flex-start; }
+    .section-title { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <h1>📖 名詞詳解</h1>
+  <span style="font-size:12px;color:var(--gray-500);">iPAS AI 應用規劃師 初級</span>
+  <div class="spacer"></div>
+  <a href="iPAS_AI_應用規劃師_初級_學習指南.html">← 回學習指南</a>
+</div>
+
+<div class="main">
+
+<a href="iPAS_AI_應用規劃師_初級_學習指南.html" class="back-link">← 回學習指南</a>
+
+<!-- ════════════════════════════════════ -->
+<!-- 科目一 -->
+<!-- ════════════════════════════════════ -->
+
+<h1 class="section-title" id="sub1"><span class="num">一</span>科目一：人工智慧基礎概論</h1>
+
+<!-- ─── L111 ─── -->
+<h2 class="section-sub" id="l111">L111 人工智慧概念</h2>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">分析型 AI</span>
+    <span class="term-en">Analytical AI</span>
+    <span class="term-tag normal">又稱傳統 AI</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>專注於從歷史資料中洞察模式與趨勢，進行分類、預測、異常檢測等任務。不具備生成新內容的能力。</p>
+    <p><strong>為什麼重要？</strong>分析型 AI 是企業導入 AI 最常見的起手式，技術成熟、風險可控。多數商業智慧（BI）工具的 AI 功能都屬於此類。</p>
+    <div class="term-example"><strong>📌 範例：</strong>信用卡盜刷偵測（分析交易模式找出異常）、推薦系統（分析用戶歷史行為推薦商品）、信用評分模型。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">弱 AI</span>
+    <span class="term-en">Narrow AI / Weak AI</span>
+    <span class="term-tag normal">目前所有 AI 都是弱 AI</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>專精於單一任務的 AI 系統，只能在特定領域內表現出色。無法將知識跨領域遷移。</p>
+    <p><strong>為什麼重要？</strong>認清「弱 AI」能避免對 AI 能力有不切實際的期待。ChatGPT 雖然能對話，但不會下棋；AlphaGo 雖然會下棋，但不會聊天。</p>
+    <div class="term-example"><strong>📌 範例：</strong>ChatGPT（文字對話）、AlphaGo（圍棋）、Midjourney（生成圖像）、特斯拉自動駕駛（車輛控制）— 全部都是弱 AI。</div>
+    <div class="term-trap"><strong>⚠️ 常見誤解：</strong>很多人以為 ChatGPT 很「聰明」就等於通用 AI。事實上 ChatGPT 只是擅長文字接龍，在數學計算、事實查證上仍有明顯弱點，屬於弱 AI。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">強 AI</span>
+    <span class="term-en">General AI / AGI</span>
+    <span class="term-tag hot">尚未實現</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>具備人類級別的通用智慧，能理解、學習並應用知識於任何領域。也稱為 AGI（Artificial General Intelligence）。</p>
+    <p><strong>為什麼重要？</strong>AGI 是 AI 研究的終極目標。雖然目前尚未實現，但了解強 AI 與弱 AI 的區別是考試常見考點。</p>
+    <div class="term-compare"><strong>💡 強 AI 需要的能力：</strong>推理、規劃、學習、溝通、創造力、情感理解、跨領域遷移 — 目前沒有任何系統同時具備這些能力。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">超 AI</span>
+    <span class="term-en">Super AI / ASI</span>
+    <span class="term-tag info">理論概念</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>在各方面（包含創造力、問題解決、社交智慧）都超越人類智慧的理論性 AI，純屬科幻概念。</p>
+    <p><strong>為什麼重要？</strong>考試只需知道分類層級：分析型 AI → 弱 AI → 強 AI → 超 AI。超 AI 僅為理論，目前尚無實現可能。</p>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">EU AI Act</span>
+    <span class="term-en">歐盟人工智慧法案</span>
+    <span class="term-tag hot">必考</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>歐盟於 2024 年通過的全球首部全面監管 AI 的法規，依風險程度將 AI 應用分為四級。</p>
+    <p><strong>為什麼重要？</strong>台灣《人工智慧基本法》的架構與 EU AI Act 相似，理解此分級有助於掌握 AI 治理的核心邏輯。</p>
+    <p><strong>四級風險（由高到低）：</strong></p>
+    <p>① <strong>不可接受風險</strong>（禁止）— 社會評分系統、遠程生物辨識。<br>
+    ② <strong>高風險</strong>（嚴格規範）— 醫療設備、求職篩選、信用評分。<br>
+    ③ <strong>有限風險</strong>（透明度義務）— 聊天機器人需揭露非人類身份。<br>
+    ④ <strong>極小風險</strong>（不受監管）— 垃圾郵件過濾器、AI 電玩。</p>
+    <div class="term-trap"><strong>⚠️ 陷阱：</strong>考試可能會考排序。「不可接受風險」是最高級別（直接禁止），不是「高風險」之上有更高級別。別被中文「不可接受」聽起來不像等級名稱所誤導。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">Human-in-the-loop</span>
+    <span class="term-en">人類在迴路中</span>
+    <span class="term-tag hot">必考</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>AI 系統的決策過程中，人類擁有最終審核與決定權。AI 提出建議，人類做最終判斷。</p>
+    <p><strong>為什麼重要？</strong>這是 AI 基本法「人類自主」原則的具體實踐，也是高風險領域（醫療、金融）導入 AI 的必要設計。</p>
+    <div class="term-compare"><strong>💡 Human-in-the-loop vs Human-on-the-loop：</strong>前者人類參與每個決策（如 AI 診斷建議需醫生簽核）；後者人類只在異常時介入監控（如自駕車人類只在緊急時接手）。考試曾出過此對比！</div>
+    <div class="term-example"><strong>📌 範例：</strong>AI 輔助醫學影像判讀：AI 標出可疑區域，放射科醫師最後確認診斷結果。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">人工智慧基本法七大原則</span>
+    <span class="term-en">口訣：永人隱資透公問</span>
+    <span class="term-tag hot">必考</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>台灣《人工智慧基本法》2026/1/14 生效，明定七項基本原則：</p>
+    <p>① <strong>永</strong>續發展 ② <strong>人</strong>類自主 ③ <strong>隱</strong>私保護 ④ <strong>資</strong>安安全<br>
+    ⑤ <strong>透</strong>明可解釋 ⑥ <strong>公</strong>平不歧視 ⑦ <strong>問</strong>責機制</p>
+    <p><strong>為什麼重要？</strong>這是台灣 AI 法規的核心框架，情境題常考某個原則的定義或應用。</p>
+    <div class="term-trap"><strong>⚠️ 常考陷阱：</strong>題目會問「下列何者為七大原則之一／非之一」，選項常混入「利潤最大化」「效率優先」「品牌價值」等商業名詞。</div>
+  </div>
+</div>
+
+<!-- ─── L112 ─── -->
+<h2 class="section-sub" id="l112">L112 資料處理與分析概念</h2>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">資料處理流程</span>
+    <span class="term-tag normal">標準流程</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>從原始資料到可分析的乾淨資料的標準化步驟。</p>
+    <p><strong>流程：</strong>收集 → 清理 → 轉換 → 分析 → 視覺化</p>
+    <div class="term-trap"><strong>⚠️ 陷阱：</strong>「資料壓縮」和「資料加密」不屬於標準流程！它們是儲存/傳輸環節的工作，不是分析流程的一部分。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">資料品質四大維度</span>
+    <span class="term-tag normal">評估資料好壞</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>衡量資料是否適合分析的四大指標：</p>
+    <p>① <strong>完整性</strong>— 沒有缺失值（例如會員資料缺手機號碼就不完整）<br>
+    ② <strong>一致性</strong>— 格式統一（例如日期都是 YYYY-MM-DD）<br>
+    ③ <strong>準確性</strong>— 資料正確無誤（例如地址確實存在）<br>
+    ④ <strong>時效性</strong>— 資料夠新（例如三年前的會員資料可能已過期）</p>
+    <div class="term-trap"><strong>⚠️ 陷阱：</strong>「價格高低」不屬於資料品質維度！這是商業考量，與資料本身的品質無關。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">聯邦學習</span>
+    <span class="term-en">Federated Learning</span>
+    <span class="term-tag hot">必考</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>一種分散式機器學習方法。各參與方在本地訓練模型，只回傳模型參數（權重/梯度）給中央伺服器聚合，不傳送任何原始資料。</p>
+    <p><strong>為什麼重要？</strong>這是解決資料隱私與協作訓練之間矛盾的核心技術，特別適合醫療、金融等高度監管的行業。</p>
+    <div class="term-example"><strong>📌 範例：</strong>三家醫院想合作訓練 AI 診斷模型，但受個資法限制不能共享病患資料。透過聯邦學習，各自在本地用自家病歷訓練，只上傳模型權重，不下載其他醫院的資料。</div>
+    <div class="term-trap"><strong>⚠️ 優缺點：</strong>優點是保護隱私；缺點是訓練速度較慢（需多次通訊）、可能比集中式訓練準確度略低、不能完全消除偏見。</div>
+  </div>
+</div>
+
+<!-- ─── L113 ─── -->
+<h2 class="section-sub" id="l113">L113 機器學習概念</h2>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">監督式學習</span>
+    <span class="term-en">Supervised Learning</span>
+    <span class="term-tag hot">必考</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>使用帶有標籤（答案）的訓練資料，學習輸入到輸出的映射關係。訓練資料必須包含「輸入」和「正確答案」。</p>
+    <p><strong>為什麼重要？</strong>監督式學習是實務上最常見的學習方式，約占機器學習應用的 80% 以上。</p>
+    <p><strong>兩大任務：</strong></p>
+    <p>① <strong>分類</strong>（預測類別）— 如垃圾郵件偵測（垃圾/正常）<br>
+    ② <strong>迴歸</strong>（預測數值）— 如房價預測</p>
+    <div class="term-example"><strong>📌 範例：</strong>給模型 10,000 張標註「貓」或「狗」的圖片訓練，之後模型就能判斷新圖片是貓還是狗。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">非監督式學習</span>
+    <span class="term-en">Unsupervised Learning</span>
+    <span class="term-tag hot">必考</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>訓練資料沒有標籤，模型自行發現資料中的模式、結構或群體。</p>
+    <p><strong>為什麼重要？</strong>現實世界中大部分資料都是未標記的（標記資料昂貴耗時），非監督式學習能從大量未標記資料中挖掘價值。</p>
+    <p><strong>兩大任務：</strong></p>
+    <p>① <strong>分群（Clustering）</strong>— 將相似的資料自動分到同一群<br>
+    ② <strong>降維（Dimensionality Reduction）</strong>— 壓縮資料維度以利視覺化或加速訓練</p>
+    <div class="term-example"><strong>📌 範例：</strong>電商根據顧客購買行為自動分群，找出「高消費族群」「價格敏感族」「新品嘗鮮族」等，不需人工標籤。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">強化學習</span>
+    <span class="term-en">Reinforcement Learning</span>
+    <span class="term-tag hot">必考</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>Agent（代理）透過與環境互動，根據獲得的獎勵或懲罰來調整行為，逐步學習最佳策略。不需預先標記資料，而是從嘗試與錯誤中學習。</p>
+    <p><strong>為什麼重要？</strong>強化學習在需要序列決策的場景中表現優異，是最接近人類「從經驗中學習」的 ML 方式。</p>
+    <div class="term-example"><strong>📌 範例：</strong>AlphaGo 透過百萬次自我對弈學習圍棋、自動駕駛系統在模擬環境中學習路徑規劃、機器人學習抓取物體。</div>
+    <div class="term-compare"><strong>💡 三大學習方式比較：</strong>監督式（有標籤）→ 非監督式（無標籤）→ 強化式（獎勵機制）。考試常考給定場景判斷應該用哪種學習方式。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">線性迴歸</span>
+    <span class="term-en">Linear Regression</span>
+    <span class="term-tag normal">監督式學習</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>監督式學習的迴歸演算法，透過找到一條最佳直線（或超平面）來預測連續數值。這條線讓所有資料點到線的距離總和最小。</p>
+    <p><strong>為什麼重要？</strong>最基礎、最直覺的迴歸模型，也是理解所有進階模型的基礎。</p>
+    <p><strong>常用損失函數：</strong>MSE（均方誤差）</p>
+    <div class="term-example"><strong>📌 範例：</strong>用房屋坪數預測房價。如果線性模型得出「房價 = 30 萬 × 坪數 + 100 萬」，輸入 30 坪預測值就是 1,000 萬。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">邏輯迴歸</span>
+    <span class="term-en">Logistic Regression</span>
+    <span class="term-tag hot">常考陷阱</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>雖名為「迴歸」，但實際上用於分類問題。透過 Sigmoid 函數將輸出映射到 0~1 之間的機率，再設定閾值（通常 0.5）決定類別。</p>
+    <p><strong>為什麼重要？</strong>邏輯迴歸是最常用的二元分類基準模型，實務上廣泛使用且可解釋性強。</p>
+    <div class="term-trap"><strong>⚠️ 陷阱：</strong>名字有「迴歸」但它是分類演算法！考試特別愛考這個混淆點。邏輯迴歸是分類，線性迴歸才是迴歸。</div>
+    <div class="term-example"><strong>📌 範例：</strong>預測一封 Email 是否為垃圾郵件。模型輸出 0.92（>0.5）→ 判定為垃圾郵件。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">決策樹</span>
+    <span class="term-en">Decision Tree</span>
+    <span class="term-tag normal">監督式學習</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>以樹狀結構進行分類或迴歸的監督式學習演算法。每個內部節點代表一個特徵的判斷條件，每個葉節點代表最終決策結果。</p>
+    <p><strong>為什麼重要？</strong>決策樹最大的優點是「可解釋性」— 任何人都能看懂樹狀決策路徑，適合需要解釋為什麼做此決策的場景。</p>
+    <div class="term-example"><strong>📌 範例：</strong>銀行貸款審核決策樹：月收入 > 5 萬？→ 是：信用分數 > 600？→ 是：核准貸款。</div>
+    <div class="term-trap"><strong>⚠️ 缺點：</strong>容易過擬合，對資料微小變化敏感。實務上通常用隨機森林（多棵決策樹）取代單一決策樹。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">隨機森林</span>
+    <span class="term-en">Random Forest</span>
+    <span class="term-tag hot">實務常用</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>由多棵決策樹組成的集成學習（Ensemble）演算法。每棵樹隨機選取不同的資料子集和特徵子集進行訓練，最終以投票（分類）或平均（迴歸）方式輸出結果。</p>
+    <p><strong>為什麼重要？</strong>隨機森林是實務上最常用的演算法之一，因為它不需要太多參數調整就能得到不錯的結果，且能有效避免過擬合。</p>
+    <div class="term-example"><strong>📌 範例：</strong>信用卡違約預測：100 棵決策樹各自投票，60 票認為會違約 → 最終判定為高風險。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">SVM</span>
+    <span class="term-en">Support Vector Machine</span>
+    <span class="term-tag normal">監督式學習</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>支援向量機，在不同類別之間找到一個「最大邊界超平面」，讓分類邊界與最近的資料點（支援向量）距離最大化。</p>
+    <p><strong>為什麼重要？</strong>在高維度空間和少量樣本的情況下表現優異，特別適合文字分類、影像辨識等問題。搭配核函數（Kernel Trick）可處理非線性分類。</p>
+    <div class="term-example"><strong>📌 範例：</strong>手寫數字辨識：將每個數字圖片轉為像素向量，SVM 在高維空間中找到區分 0~9 的最佳分類邊界。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">K-Means</span>
+    <span class="term-en">K 平均分群</span>
+    <span class="term-tag normal">非監督式學習</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>最經典的分群演算法。將資料根據特徵相似度分為 K 個群體，每個群體用一個中心點（Centroid）代表。透過反疊代更新中心點直到收斂。</p>
+    <p><strong>為什麼重要？</strong>簡單、快速、有效，是非監督式學習的入門演算法，也是考試最常考的分群演算法。</p>
+    <div class="term-trap"><strong>⚠️ 限制：</strong>需預先指定 K 值、對初始中心點選擇敏感、只能找出球形群體、對離群值敏感。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">DBSCAN</span>
+    <span class="term-en">密度-based 分群</span>
+    <span class="term-tag normal">非監督式學習</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>基於密度的分群演算法。將密集區域的資料點分為一群，並將低密度區域的點標記為離群值（雜訊）。不需預設分群數量 K。</p>
+    <p><strong>為什麼重要？</strong>能處理任意形狀的群體（如彎月形、環形），還能自動識別離群值，在真實資料中比 K-Means 更實用。</p>
+    <div class="term-compare"><strong>💡 K-Means vs DBSCAN：</strong>K-Means 需要先指定 K 值、只能找球形群體、對離群值敏感。DBSCAN 不需指定 K、可找任意形狀、自動標記離群值。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">PCA</span>
+    <span class="term-en">Principal Component Analysis</span>
+    <span class="term-tag normal">降維技術</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>主成分分析，一種線性降維技術。將高維資料投影到低維空間，同時保留最大的資料變異方向。第一個主成分保留最大變異方向，第二個主成分次之，依此類推。</p>
+    <p><strong>為什麼重要？</strong>高維資料會遇到「維度災難」，PCA 可以有效降低維度、加速訓練、去除雜訊、方便視覺化。</p>
+    <div class="term-example"><strong>📌 範例：</strong>一個有 100 個特徵的資料集，用 PCA 降到 2 維後可以直接畫在 XY 平面上觀察分群情況。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">Q-Learning</span>
+    <span class="term-en">Q 學習</span>
+    <span class="term-tag normal">強化學習</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>強化學習的經典演算法，透過 Q-Table（Q 表）記錄每個「狀態-動作」對應的期望累積獎勵值 Q(s,a)。Agent 在每個狀態選擇 Q 值最高的動作，並透過實際獲得的獎勵來更新 Q 表。</p>
+    <p><strong>為什麼重要？</strong>Q-Learning 是理解強化學習的基礎，概念簡單清晰。適合狀態和動作空間都是離散且規模不大的問題。</p>
+    <div class="term-example"><strong>📌 範例：</strong>迷宮尋寶：Agent 從起點出發（狀態），可以選擇上/下/左/右（動作），找到寶藏獲得獎勵。透過反覆嘗試，Q-Table 逐步記錄每個位置的最佳方向。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">Deep Q-Learning</span>
+    <span class="term-en">Deep Q-Network</span>
+    <span class="term-tag normal">強化學習</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>使用神經網路取代 Q-Table 的強化學習演算法。神經網路以狀態為輸入，輸出每個動作的 Q 值估計，可以處理高維度或連續的狀態空間。</p>
+    <p><strong>為什麼重要？</strong>DeepMind 使用 DQN 訓練 AI 玩 Atari 遊戲，僅憑遊戲畫面像素輸入就學會多款遊戲，是深度強化學習的里程碑。</p>
+    <div class="term-compare"><strong>💡 Q-Learning vs Deep Q-Learning：</strong>前者用 Q-Table（適合少量離散狀態），後者用神經網路（適合大量/連續狀態，如遊戲畫面）。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">過擬合</span>
+    <span class="term-en">Overfitting</span>
+    <span class="term-tag hot">必考</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>模型過度學習訓練資料的細節與雜訊，導致在訓練集表現極佳但在未見過的測試集表現很差。</p>
+    <p><strong>為什麼重要？</strong>這是機器學習最常見的問題，所有模型都可能發生。辨識過擬合是評估模型品質的基本功。</p>
+    <p><strong>徵兆：</strong>訓練集準確率 >> 測試集準確率</p>
+    <p><strong>解決方法：</strong>正則化（Regularization）、增加訓練資料量、Early Stopping、Dropout、減少模型複雜度</p>
+    <div class="term-trap"><strong>⚠️ 對比：</strong>欠擬合（Underfitting）是連訓練資料都學不好，訓練和測試表現都差。兩者完全不同，考試常考區別！</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">F1-Score</span>
+    <span class="term-en">F1 分數</span>
+    <span class="term-tag hot">必考</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>精確率（Precision）與召回率（Recall）的調和平均。公式：F1 = 2 × (P × R) / (P + R)</p>
+    <p><strong>為什麼重要？</strong>在類別不平衡的資料中，準確率（Accuracy）會嚴重誤導。F1-Score 能更公平地評估模型對少數類的辨識能力。</p>
+    <div class="term-example"><strong>📌 範例：</strong>資料集有 99 筆正常交易 + 1 筆盜刷。模型全部猜「正常」→ 準確率 99% 但完全抓不到盜刷。F1-Score 會正確反應模型無效（因為召回率為 0）。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">MSE</span>
+    <span class="term-en">Mean Squared Error</span>
+    <span class="term-tag normal">迴歸損失函數</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>均方誤差，計算預測值與真實值差距的平方平均。值是越小越好。</p>
+    <p><strong>為什麼重要？</strong>迴歸問題最常用的損失函數和評估指標。</p>
+    <div class="term-trap"><strong>⚠️ 對比：</strong>分類用 Cross Entropy，迴歸用 MSE。考試常考這個配對！</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">MAE</span>
+    <span class="term-en">Mean Absolute Error</span>
+    <span class="term-tag normal">迴歸評估指標</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>平均絕對誤差，計算預測值與真實值差距的絕對值平均。與 MSE 相比，MAE 對離群值（極端值）較不敏感。</p>
+    <p><strong>什麼時候用？</strong>當資料中存在大量離群值，且不希望離群值主導評估結果時，MAE 比 MSE 更適合。</p>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">R²</span>
+    <span class="term-en">決定係數 R-Squared</span>
+    <span class="term-tag normal">迴歸評估指標</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>決定係數，衡量迴歸模型解釋了多少比例的資料變異。範圍 0~1（可能為負值）。</p>
+    <p><strong>解讀：</strong>R² = 0.85 代表模型可以解釋 85% 的資料變異，剩下 15% 是模型無法解釋的部分。</p>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">Cross Entropy</span>
+    <span class="term-en">交叉熵損失</span>
+    <span class="term-tag normal">分類損失函數</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>交叉熵損失，衡量預測機率分佈與真實標籤之間的差異。值越小表示預測越準確。</p>
+    <p><strong>為什麼重要？</strong>分類問題最常用的損失函數，搭配 Softmax 輸出層使用。</p>
+    <div class="term-trap"><strong>⚠️ 記憶重點：</strong>分類 = Cross Entropy，迴歸 = MSE。這是考試區分題！</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">混淆矩陣</span>
+    <span class="term-en">Confusion Matrix</span>
+    <span class="term-tag normal">分類評估工具</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>一個 N×N 表格，用來視覺化分類模型的預測結果與真實標籤的對照。</p>
+    <p><strong>二元分類四大象限：</strong></p>
+    <p>① <strong>真陽性（TP）</strong>— 正類預測正確（垃圾郵件正確標為垃圾）<br>
+    ② <strong>真陰性（TN）</strong>— 負類預測正確（正常郵件正確標為正常）<br>
+    ③ <strong>偽陽性（FP）</strong>— 負類誤判為正類（正常郵件被誤判為垃圾）<br>
+    ④ <strong>偽陰性（FN）</strong>— 正類誤判為負類（垃圾郵件被誤放行）</p>
+    <div class="term-example"><strong>📌 應用：</strong>從混淆矩陣可以計算出準確率、精確率、召回率、F1-Score 等所有分類指標。</div>
+  </div>
+</div>
+
+<!-- ─── L114 ─── -->
+<h2 class="section-sub" id="l114">L114 鑑別式 AI vs 生成式 AI</h2>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">鑑別式 AI</span>
+    <span class="term-en">Discriminative AI</span>
+    <span class="term-tag normal">分類任務</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>學習不同類別之間的決策邊界，目標是區分輸入資料屬於哪一類。模型學習的是條件機率 P(Y|X) — 給定輸入 X，輸出類別 Y 的機率。</p>
+    <p><strong>為什麼重要？</strong>鑑別式模型在分類任務上通常表現優於生成式模型，因為它專注於「分類邊界」而非「完整資料分佈」。</p>
+    <div class="term-example"><strong>📌 範例：</strong>SVM、邏輯迴歸、隨機森林、神經網路分類器 — 這些都是鑑別式模型，任務是將圖片分為貓或狗。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">生成式 AI</span>
+    <span class="term-en">Generative AI</span>
+    <span class="term-tag hot">必考</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>學習訓練資料的整體機率分佈，然後從中取樣生成新的內容。模型學習的是聯合機率 P(X,Y) 或資料本身的機率分佈。</p>
+    <p><strong>為什麼重要？</strong>生成式 AI 是近年 AI 最大的突破，能創造全新的文字、圖像、音樂、程式碼等內容。</p>
+    <div class="term-example"><strong>📌 範例：</strong>ChatGPT（文字生成）、Midjourney（圖像生成）、Suno（音樂生成）、GitHub Copilot（程式碼生成）。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">GAN</span>
+    <span class="term-en">Generative Adversarial Network</span>
+    <span class="term-tag normal">生成式模型</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>生成對抗網路，由兩個神經網路相互對抗訓練：生成器（Generator）試圖產生逼真的偽造資料，鑑別器（Discriminator）試圖區分真假。兩者在對抗中共同進步。</p>
+    <p><strong>為什麼重要？</strong>GAN 是整合鑑別式與生成式 AI 的經典範例，也是考試常見的例子。</p>
+    <div class="term-example"><strong>📌 範例：</strong>生成器產生偽造的貓圖片，鑑別器判斷真假。最終生成器能產生以假亂真的圖片。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">RAG</span>
+    <span class="term-en">Retrieval-Augmented Generation</span>
+    <span class="term-tag hot">必考</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>檢索增強生成。在 LLM 回答問題前，先從外部知識庫檢索相關資訊，再將檢索結果作為提示（Prompt）送入模型，讓模型根據檢索到的資訊生成答案。</p>
+    <p><strong>為什麼重要？</strong>RAG 解決了 LLM 的三個核心痛點：① 幻覺（可引用來源）② 知識過時（不需重新訓練）③ 缺乏專業領域知識。</p>
+    <div class="term-example"><strong>📌 範例：</strong>企業客服機器人：用戶問「退貨政策是什麼？」→ 系統先從公司知識庫檢索最新退貨規則 → 再將規則送入 LLM 生成回答 → 答案準確且可附上來源連結。</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════ -->
+<!-- 科目二 -->
+<!-- ════════════════════════════════════ -->
+
+<h1 class="section-title" id="sub2"><span class="num">二</span>科目二：生成式 AI 應用與規劃</h1>
+
+<!-- ─── L121 ─── -->
+<h2 class="section-sub" id="l121">L121 No Code / Low Code 概念</h2>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">No Code</span>
+    <span class="term-en">零程式碼開發</span>
+    <span class="term-tag normal">開發模式</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>一種開發模式，透過視覺化拖放方式建立應用，完全不需要撰寫程式碼。目標用戶為非技術背景的商務人員。</p>
+    <p><strong>優勢：</strong>降低開發門檻、加速開發速度（可快 3-10 倍）、降低開發成本。</p>
+    <p><strong>主要限制：</strong>當需求超出平台預設功能範圍時，客製化非常困難。（考試重點！）</p>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">Low Code</span>
+    <span class="term-en">低程式碼開發</span>
+    <span class="term-tag normal">開發模式</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>介於傳統開發與 No Code 之間，使用少量程式碼搭配視覺化元件快速開發應用。目標用戶為開發者與公民開發者。</p>
+    <p><strong>No Code vs Low Code：</strong>No Code 完全不用寫程式，客製化能力最低；Low Code 仍需要少量程式撰寫，靈活性較高。</p>
+  </div>
+</div>
+
+<!-- ─── L122 ─── -->
+<h2 class="section-sub" id="l122">L122 生成式 AI 應用領域與工具</h2>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">Chain-of-Thought Prompting</span>
+    <span class="term-en">思維鏈提示</span>
+    <span class="term-tag hot">必考</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>一種提示工程技術，在提示詞中要求模型一步一步展示推理過程後再給出最終答案。例如「請逐步思考再回答」。</p>
+    <p><strong>為什麼重要？</strong>研究顯示 CoT 能顯著提升 LLM 在數學、邏輯推理、複雜問題上的表現，是 Prompt Engineering 的核心技巧。</p>
+    <div class="term-trap"><strong>⚠️ 注意：</strong>CoT 會增加推理時間和輸出長度（因為多了中間推理步驟），但正確率更高。這是取捨，不是缺點。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">Few-shot Prompting</span>
+    <span class="term-en">少量範例提示</span>
+    <span class="term-tag normal">提示工程</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>在提示詞中提供少量（通常是 2-5 個）輸入-輸出範例，讓模型透過範例理解任務模式後再回答新的問題。</p>
+    <p><strong>對比：</strong>Zero-shot（不給範例直接問）→ Few-shot（給 2-5 個範例）→ 效果通常優於 Zero-shot。</p>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">Temperature</span>
+    <span class="term-en">溫度參數</span>
+    <span class="term-tag hot">常考</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>LLM 推論時的超參數，控制輸出機率分佈的平滑度。範圍通常 0~2。</p>
+    <p><strong>效果：</strong></p>
+    <p>• <strong>低溫度（接近 0）</strong> → 輸出確定、單調、重複性高（適合事實問答）<br>
+    • <strong>高溫度（>1）</strong> → 輸出多樣、隨機、有創意（適合文案發想）</p>
+    <div class="term-example"><strong>📌 範例：</strong>客服機器人用低溫（0.1）確保回答準確一致；廣告文案生成用高溫（0.9）產生多種創意版本。</div>
+    <div class="term-trap"><strong>⚠️ 陷阱：</strong>Temperature 和 GPU 溫度完全無關！這是模型參數，不是硬體溫度。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">MCP</span>
+    <span class="term-en">Model Context Protocol</span>
+    <span class="term-tag hot">2026 新考點</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>AI 模型與外部工具/資料來源之間的通訊協議標準。允許 AI 應用（AI Host）透過 MCP Client 呼叫 MCP Server 來存取外部資料庫、API 或檔案系統。</p>
+    <p><strong>資料流向（必記順序）：</strong><br>
+    AI Host（如 Claude Desktop）→ MCP Client → MCP Server → 回傳給 AI Host</p>
+    <p><strong>為什麼重要？</strong>MCP 是讓 AI 能夠「使用工具」的關鍵協議，類似於 AI 領域的 USB 標準 — 統一了 AI 與外部世界的連接方式。</p>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">Prompt Injection</span>
+    <span class="term-en">提示注入攻擊</span>
+    <span class="term-tag hot">安全風險</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>透過精心設計的惡意提示詞，繞過 AI 模型的安全限制，使其執行非預期的行為。例如讓客服機器人說出不該揭露的資訊、執行未授權的操作。</p>
+    <p><strong>為什麼重要？</strong>這是生成式 AI 安全領域最常見的攻擊手法，也是導入 AI 時必須防範的風險。</p>
+    <div class="term-trap"><strong>⚠️ 區別：</strong>Prompt Injection 是攻擊提示詞本身，不是 DDoS（大量請求超載）、不是 MITM（攔截通訊）、不是系統漏洞攻擊。</div>
+  </div>
+</div>
+
+<!-- ─── L123 ─── -->
+<h2 class="section-sub" id="l123">L123 生成式 AI 導入評估規劃</h2>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">導入評估四大面向</span>
+    <span class="term-tag hot">必考</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>企業導入 AI 時應從四個面向進行評估：</p>
+    <p>① <strong>技術面向</strong> — 基礎設施（伺服器、GPU）、資料品質（夠不夠、乾不乾淨）、模型選擇（哪種模型適合）<br>
+    ② <strong>法規面向</strong> — 合規性（是否符合法規）、個資保護（GDPR/個資法）、AI 治理（基本原則）<br>
+    ③ <strong>組織面向</strong> — 人才（員工會不會用）、變革管理（流程調整）、高層支持（老闆支不支持）<br>
+    ④ <strong>效益面向</strong> — ROI（投資報酬率）、KPI（關鍵指標）、成本效益分析</p>
+    <div class="term-trap"><strong>⚠️ 陷阱：</strong>「品牌知名度」「市場行銷」屬於市場面向，不屬於四大面向！考試常把行銷名詞混入選項。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">幻覺（Hallucination）</span>
+    <span class="term-tag hot">必考</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>LLM 生成看似流暢合理但實際上錯誤的內容。原因是模型本質是「預測下一個最可能的詞」，而非真正「理解事實」。</p>
+    <p><strong>為什麼重要？</strong>這是生成式 AI 導入時最大的挑戰之一。在醫療、金融等領域，幻覺可能導致嚴重後果。</p>
+    <p><strong>緩解方法：</strong>RAG（檢索增強生成）、提示工程（要求引用來源）、Human-in-the-loop 審核。</p>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">偏見（Bias）</span>
+    <span class="term-tag hot">必考</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>AI 系統因訓練資料或演算法設計而產生的系統性偏差，可能導致對特定群體的不公平對待。</p>
+    <p><strong>為什麼重要？</strong>如果訓練資料包含歷史偏見（如男性工程師佔多數），AI 模型會學習並可能在決策中放大這些偏見。</p>
+    <p><strong>緩解方法：</strong>檢查訓練資料的代表性與平衡性、導入偏見檢測工具、透過微調或 RLHF 緩解。</p>
+    <div class="term-trap"><strong>⚠️ 誤解：</strong>AI 不會「天生客觀」，它的行為完全取決於訓練資料和演算法設計。資料有偏見，模型就有偏見。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">POC（概念驗證）</span>
+    <span class="term-en">Proof of Concept</span>
+    <span class="term-tag normal">導入流程</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>在小規模範圍內驗證 AI 方案可行性的階段。透過定義明確的 KPI 來測試技術與業務效益，是 AI 導入標準流程中的關鍵步驟。</p>
+    <p><strong>為什麼重要？</strong>POC 可以在投入大量資源之前先驗證方案是否可行，降低全面導入的風險。</p>
+    <div class="term-trap"><strong>⚠️ 注意：</strong>POC 在測試環境而非正式環境進行、POC 必須事先定義成功指標、POC 通過後仍需持續監控（MLOps）。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">監理沙盒</span>
+    <span class="term-en">Regulatory Sandbox</span>
+    <span class="term-tag normal">法規概念</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>監管機構提供的有限範圍、有限時間的測試環境，讓企業在放寬部分法規限制的條件下測試創新技術或服務，同時保護消費者權益。</p>
+    <p><strong>為什麼重要？</strong>當 AI 創新遇到法規阻礙時，監理沙盒提供了一個安全的實驗空間，不是禁止創新，而是「在可控範圍內允許實驗」。</p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════ -->
+<!-- 2026 新增重點 -->
+<!-- ════════════════════════════════════ -->
+
+<h1 class="section-title" id="new"><span class="num">✦</span>2026 年新增重點</h1>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">Agentic AI</span>
+    <span class="term-en">AI 代理</span>
+    <span class="term-tag hot">2026 新考點</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>能自主規劃任務、調用外部工具/API、執行多步驟操作，而不需要人類每一步指示的 AI 系統。</p>
+    <p><strong>vs 傳統 LLM：</strong>傳統 LLM 被動的一次回答一個問題；Agentic AI 能自主理解目標、拆解任務、動態決策。速度不是主要差異點。</p>
+    <div class="term-example"><strong>📌 範例：</strong>「幫我規劃一趟日本旅行」→ Agent 自動查航班、比價、訂飯店、排行程、預訂餐廳 — 全部自主完成。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">Solution Graph</span>
+    <span class="term-en">解決方案圖</span>
+    <span class="term-tag hot">2026 新考點</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>以圖結構定義任務的分解方式、各步驟之間的依賴關係以及每個步驟需要調用的工具或 API，讓 Agent 能夠有條理地執行複雜任務。</p>
+    <p><strong>為什麼重要？</strong>Solution Graph 是 Agentic AI 實現多步推理與決策的關鍵技術，確保 Agent 不會遺漏步驟或用錯工具。</p>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">LoRA</span>
+    <span class="term-en">Low-Rank Adaptation</span>
+    <span class="term-tag hot">2026 新考點</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>高效微調技術，在原始模型權重旁加入低秩矩陣來適應新任務。只需訓練 0.1-1% 的參數，大幅降低記憶體需求與訓練時間。</p>
+    <p><strong>為什麼重要？</strong>讓大型模型的微調變得可行。一般使用者也可以在消費級 GPU 上微調 LLM。</p>
+    <div class="term-example"><strong>📌 範例：</strong>用 LoRA 微調 Llama 3 70B — 原本需要 8 張 A100 GPU，使用 LoRA 後只需要 1 張就能完成微調。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">災難性遺忘</span>
+    <span class="term-en">Catastrophic Forgetting</span>
+    <span class="term-tag normal">連續學習</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>模型在學習新任務後，忘記之前學過的舊任務知識的現象。這是連續學習（Continual Learning）中的核心挑戰。</p>
+    <p><strong>為什麼重要？</strong>如果你先訓練模型辨識貓狗，再訓練它辨識車子，它可能就忘記怎麼分辨貓狗了。這不是資料被刪除，而是神經網路的權重被覆蓋。</p>
+    <div class="term-trap"><strong>⚠️ 區別：</strong>災難性遺忘 ≠ GPU 記憶體不足 ≠ 資料被刪除 ≠ 預測速度變慢。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">Graph Prompting</span>
+    <span class="term-en">圖結構提示</span>
+    <span class="term-tag normal">進階提示工程</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>將知識圖譜或節點關聯資訊融入提示文字中，讓 LLM 能夠利用結構化知識進行推理，提升輸出的一致性和準確性。</p>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">Multi-Vector</span>
+    <span class="term-en">多向量檢索</span>
+    <span class="term-tag normal">RAG 進階技術</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>用多個向量表示同一概念的不同語意面向，來提升 RAG 系統的檢索精準度。例如「蘋果」這個詞可以用一個向量表示水果、另一個向量表示科技公司。</p>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">APE</span>
+    <span class="term-en">Automated Prompt Engineering</span>
+    <span class="term-tag normal">自動化提示工程</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>讓模型自動生成、測試、優化提示詞的技術。由 AI 自己不斷迭代提示詞，找出效果最好的版本，減少人工手動調試的成本。</p>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">MMLU</span>
+    <span class="term-en">Massive Multitask Language Understanding</span>
+    <span class="term-tag hot">2026 新考點</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>包含 57 個學科領域（人文、社會、自然科學、醫學、法律等）的多選題資料集，是目前最廣泛使用的 LLM 評測基準（Benchmark）。</p>
+    <p><strong>為什麼重要？</strong>用來評估 LLM 的廣泛知識與推理能力。考試會考 MMLU 是「評測基準」，不是開發框架、不是資料庫、不是模型壓縮技術。</p>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">GSM8K</span>
+    <span class="term-en">Grade School Math 8K</span>
+    <span class="term-tag normal">數學推理評測</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>包含 8,500 道小學數學應用題的資料集，用於評估 LLM 的數學推理能力。題目需要多步推理才能解答。</p>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">C-Eval</span>
+    <span class="term-en">中文綜合評測</span>
+    <span class="term-tag normal">中文 LLM 評測</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>涵蓋人文、社會、自然科學等 52 個領域的中文多選題資料集，用於評測 LLM 的中文理解與推理能力。是中文版 MMLU。</p>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">VAE</span>
+    <span class="term-en">Variational Autoencoder</span>
+    <span class="term-tag normal">生成模型</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>變分自編碼器，一種生成式模型。將輸入資料編碼為機率分佈（而非單一向量），再從中取樣解碼還原。與 GAN 同為重要的生成模型。</p>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">多模態 AI</span>
+    <span class="term-en">Multimodal AI</span>
+    <span class="term-tag hot">重要概念</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>能夠同時處理和理解多種型態的資料（文字、圖像、語音、影片等）的 AI 系統，並在不同模態之間進行推理與生成。</p>
+    <div class="term-example"><strong>📌 範例：</strong>GPT-4V 可以同時看懂圖片和文字 — 你上傳一張冰箱內部照片，問「可以用這些食材做什麼料理？」它能理解圖片內容並給出食譜建議。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">向量資料庫</span>
+    <span class="term-en">Vector Database</span>
+    <span class="term-tag hot">重要概念</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>專門儲存與索引 Embeddings（文字、圖像等的向量表示）的資料庫，支援高效率的近似最近鄰搜尋（ANN）。</p>
+    <p><strong>為什麼重要？</strong>向量資料庫是 RAG 架構中的關鍵元件，負責儲存知識庫的向量化表示，並在收到查詢時快速找出最相關的內容。</p>
+    <div class="term-trap"><strong>⚠️ 注意：</strong>向量資料庫儲存的是向量，不是關聯式表格資料！也不是用來編譯程式碼或訓練模型的。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">知識圖譜</span>
+    <span class="term-en">Knowledge Graph</span>
+    <span class="term-tag normal">結構化知識</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>以「實體-關係-實體」的三元組結構化儲存知識的資料結構（例如「台北-是-首都-台灣」）。支援語意搜尋、推理與可解釋性。</p>
+    <p><strong>為什麼重要？</strong>知識圖譜為 AI 提供結構化的事實知識，常用於 RAG 和 Graph Prompting 來提升 LLM 回答的準確性。</p>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">可解釋 AI</span>
+    <span class="term-en">XAI / Explainable AI</span>
+    <span class="term-tag hot">重要概念</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>讓 AI 模型的內部運作與決策過程透明化、可理解的技術與方法。是 AI 治理中「透明可解釋」原則的技術實踐。</p>
+    <div class="term-example"><strong>📌 範例：</strong>LIME 或 SHAP 可以告訴你「為什麼銀行貸款模型拒絕了你的申請 — 因為你的信用分數低於 600、負債比過高」，而不是只說「模型判定拒絕」。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">MLOps</span>
+    <span class="term-en">Machine Learning Operations</span>
+    <span class="term-tag normal">模型維運</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>將 DevOps 原則應用於機器學習生命週期管理，包含模型訓練、部署、監控、重新訓練的自動化流程。</p>
+    <p><strong>為什麼重要？</strong>模型部署後預測品質會隨時間下降（Model Drift），MLOps 的核心就是建立持續監控機制，在品質下降時自動觸發重新訓練。</p>
+    <div class="term-trap"><strong>⚠️ 注意：</strong>模型衰退不是硬體問題！加 GPU 不能解決。必須透過資料分佈監控與定期重新訓練來解決。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">SMOTE</span>
+    <span class="term-en">Synthetic Minority Oversampling</span>
+    <span class="term-tag normal">不平衡資料處理</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>合成少數類過採樣技術。透過在現有少數類樣本之間插值（Interpolation），生成新的合成樣本，來平衡類別分佈。</p>
+    <div class="term-example"><strong>📌 範例：</strong>1000 件正常品 + 5 件瑕疵品 → SMOTE 在 5 件瑕疵品之間生成合成樣本 → 變成 1000:500，模型才能學到瑕疵特徵。</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">Temperature</span>
+    <span class="term-en">溫度參數</span>
+    <span class="term-tag hot">常考</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>LLM 推論時控制輸出隨機性的超參數。低溫（接近 0）輸出確定單調；高溫（>1）輸出多樣隨機。</p>
+    <div class="term-example"><strong>📌 範例：</strong>客服機器人用低溫（0.1）確保回答一致；廣告文案生成用高溫（0.9）產生多種版本。客服回覆重複模板 = Temperature 設定過低。</div>
+    <div class="term-trap"><strong>⚠️ 陷阱：</strong>Temperature 和 GPU 溫度完全無關！</div>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">全面微調 / Full Fine-tuning</span>
+    <span class="term-tag normal">模型微調</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>更新所有模型參數的傳統微調方法。效果最好但需要大量 GPU 記憶體和時間。對比：LoRA 只訓練 0.1-1% 參數。</p>
+  </div>
+</div>
+
+<div class="term-card">
+  <div class="term-header">
+    <span class="term-name">SQL 查詢優化</span>
+    <span class="term-tag info">非 AI 技術</span>
+  </div>
+  <div class="term-body">
+    <p><strong>是什麼？</strong>資料庫效能調校技術，與 AI 模型微調完全無關。考試陷阱選項。</p>
+    <div class="term-trap"><strong>⚠️ 陷阱：</strong>題目問「下列何者不屬於微調方法？」SQL 查詢優化就是標準的錯誤選項！</div>
+  </div>
+</div>
+
+<p style="text-align:center;padding:30px 0 10px;color:var(--gray-500);font-size:14px;">
+  <a href="iPAS_AI_應用規劃師_初級_學習指南.html" style="color:var(--primary);">← 回學習指南</a>
+  ｜ <a href="iPAS_AI_應用規劃師_題庫本.html" style="color:var(--primary);">互動題庫本</a>
+</p>
+
+</div>
+</body>
+</html>

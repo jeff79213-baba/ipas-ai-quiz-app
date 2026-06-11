@@ -170,6 +170,35 @@
   }
   .keyword-cloud span:hover { border-color: var(--primary); color: var(--primary); box-shadow: 0 2px 8px rgba(37,99,235,0.12); }
 
+  /* ─── Detail link ─── */
+  .detail-link {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 2px 12px;
+    border-radius: 100px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .detail-link:hover { background: var(--primary-dark); }
+  .detail-link-sm {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 10px;
+    border-radius: 100px;
+    background: var(--gray-100);
+    color: var(--gray-700);
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid var(--gray-200);
+    transition: all 0.15s;
+  }
+  .detail-link-sm:hover { border-color: var(--primary); color: var(--primary); }
+
   /* ─── Responsive ─── */
   @media (max-width: 600px) {
     .hero h1 { font-size: 24px; }
@@ -177,39 +206,6 @@
     table { font-size: 13px; }
     th, td { padding: 6px 8px; }
     .plan-grid { grid-template-columns: 1fr; }
-  }
-
-  /* ─── Tooltip ─── */
-  .tooltip-term {
-    color: var(--primary-dark);
-    border-bottom: 1px dashed var(--primary-light);
-    cursor: help;
-    position: relative;
-    font-weight: 500;
-  }
-  .tooltip-box {
-    position: fixed;
-    z-index: 9999;
-    background: var(--gray-900);
-    color: #fff;
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 13px;
-    line-height: 1.6;
-    max-width: 340px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.15s;
-  }
-  .tooltip-box.show { opacity: 1; }
-  .tooltip-box::after {
-    content: '';
-    position: absolute; top: -6px; left: 16px;
-    width: 0; height: 0;
-    border-left: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-bottom: 6px solid var(--gray-900);
   }
 
   /* ─── Print ─── */
@@ -230,15 +226,15 @@
   <a href="#subjects" class="s2">三、考試科目</a>
   <a href="#trends" class="s2">四、2026 趨勢</a>
   <a href="#focus1" class="s2">五、科目一重點</a>
-  <a href="#l111" class="s3">L111 AI 概念</a>
-  <a href="#l112" class="s3">L112 資料處理</a>
-  <a href="#l113" class="s3">L113 機器學習</a>
-  <a href="#l114" class="s3">L114 鑑別式 vs 生成式</a>
+  <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#l111" class="s3">L111 AI 概念</a>
+  <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#l112" class="s3">L112 資料處理</a>
+  <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#l113" class="s3">L113 機器學習</a>
+  <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#l114" class="s3">L114 鑑別式 vs 生成式</a>
   <a href="#focus2" class="s2">六、科目二重點</a>
-  <a href="#l121" class="s3">L121 No/Low Code</a>
-  <a href="#l122" class="s3">L122 GenAI 工具</a>
-  <a href="#l123" class="s3">L123 導入評估</a>
-  <a href="#new" class="s2">2026 新增重點</a>
+  <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#l121" class="s3">L121 No/Low Code</a>
+  <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#l122" class="s3">L122 GenAI 工具</a>
+  <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#l123" class="s3">L123 導入評估</a>
+  <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#new" class="s2">2026 新增重點</a>
   <a href="#resources" class="s2">七、學習資源</a>
   <a href="#plan" class="s2">八、讀書計畫</a>
   <a href="#tips" class="s2">九、考試技巧</a>
@@ -253,8 +249,18 @@
     <option value="subjects">三、考試科目</option>
     <option value="trends">四、2026 趨勢</option>
     <option value="focus1">五、科目一重點</option>
+    <option value="">──── 科目一詳解 ────</option>
+    <option value="iPAS_AI_應用規劃師_初級_學習詳解.html#l111">L111 AI 概念</option>
+    <option value="iPAS_AI_應用規劃師_初級_學習詳解.html#l112">L112 資料處理</option>
+    <option value="iPAS_AI_應用規劃師_初級_學習詳解.html#l113">L113 機器學習</option>
+    <option value="iPAS_AI_應用規劃師_初級_學習詳解.html#l114">L114 鑑別式 vs 生成式</option>
     <option value="focus2">六、科目二重點</option>
+    <option value="">──── 科目二詳解 ────</option>
+    <option value="iPAS_AI_應用規劃師_初級_學習詳解.html#l121">L121 No/Low Code</option>
+    <option value="iPAS_AI_應用規劃師_初級_學習詳解.html#l122">L122 GenAI 工具</option>
+    <option value="iPAS_AI_應用規劃師_初級_學習詳解.html#l123">L123 導入評估</option>
     <option value="new">2026 新增重點</option>
+    <option value="iPAS_AI_應用規劃師_初級_學習詳解.html#new">2026 新增重點 詳解</option>
     <option value="resources">七、學習資源</option>
     <option value="plan">八、讀書計畫</option>
     <option value="tips">九、考試技巧</option>
@@ -268,6 +274,9 @@
   <h1>iPAS AI 應用規劃師<br>初級 學習指南</h1>
   <div class="badge">🎯 目標：115/08/15（六）</div>
   <div class="sub">準備期間 2026/05/29 → 08/15 ｜ 約 11 週</div>
+  <div style="margin-top:16px;">
+    <a href="iPAS_AI_應用規劃師_初級_學習詳解.html" class="detail-link" style="font-size:15px;padding:8px 24px;">📖 完整名詞詳解</a>
+  </div>
 </div>
 
 <!-- ═══ 一 ═══ -->
@@ -331,7 +340,7 @@
 </div>
 
 <h3>1. AI 治理與法規正式入題</h3>
-<p>《<span class="tooltip-term" data-tip="台灣於 2025 年底通過、2026/1/14 生效的 AI 基礎法規，明定 AI 定義、主管機關（國科會）及七大基本原則，是 iPAS 考試法規題的重要命題來源。">人工智慧基本法</span>》2026/1/14 生效，三大必考點：</p>
+<p>《人工智慧基本法》2026/1/14 生效，三大必考點：</p>
 <table>
   <tr><th>考點</th><th>重點</th><th>陷阱提示</th></tr>
   <tr><td>主管機關</td><td><strong>國科會</strong></td><td>❌ 不是數發部！</td></tr>
@@ -347,7 +356,7 @@
 </div>
 
 <h3>2. 三份必讀文件</h3>
-<p><span class="tooltip-term" data-tip="數位發展部發布的 AI 實務導入指南，涵蓋 AI 導入評估四大面向（技術/法規/組織/效益），是情境題的重要命題來源。">《公部門人工智慧應用參考手冊》</span></p>
+<p>《公部門人工智慧應用參考手冊》</p>
 <table>
   <tr><th>文件</th><th>重要性</th><th>說明</th></tr>
   <tr><td>《人工智慧基本法》</td><td><span class="tag red">必讀</span></td><td>法規題命題核心</td></tr>
@@ -358,27 +367,27 @@
 
 <!-- ═══ 五 ═══ -->
 <section id="focus1">
-<h2><span class="num">五</span>科目一重點整理</h2>
+<h2><span class="num">五</span>科目一重點整理 <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#sub1" class="detail-link">完整詳解</a></h2>
 
-<h3 id="l111">L111 人工智慧概念</h3>
+<h3 id="l111">L111 人工智慧概念 <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#l111" class="detail-link-sm">詳細說明</a></h3>
 <div class="card">
   <strong>AI 分類</strong><br>
   分析型 AI（洞察模式）→ 弱 AI（單一任務）→ 強 AI（通用，尚未實現）→ 超 AI（理論）<br><br>
-  <strong><span class="tooltip-term" data-tip="歐盟《人工智慧法案》，全球首部全面監管 AI 的法規，依風險程度分為四級：不可接受風險、高風險、有限風險、極小風險。">EU AI Act</span> 風險分級</strong><br>
+  <strong>EU AI Act 風險分級</strong><br>
   不可接受風險 → 高風險 → 有限風險 → 極小風險
 </div>
 
-<h3 id="l112">L112 資料處理與分析概念</h3>
+<h3 id="l112">L112 資料處理與分析概念 <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#l112" class="detail-link-sm">詳細說明</a></h3>
 <div class="card">
   <strong>資料處理流程</strong><br>
   收集 → 清理 → 轉換 → 分析 → 視覺化<br><br>
   <strong>資料品質四大維度</strong><br>
   完整性、一致性、準確性、時效性<br><br>
   <strong>重點技術</strong><br>
-  <span class="tooltip-term" data-tip="一種分散式機器學習方法，各機構在本地訓練模型，只回傳模型參數（權重/梯度）而不傳送原始資料，達到保護隱私又能協作訓練的目的。">聯邦學習（Federated Learning）</span>：本地訓練、只傳參數、保護隱私
+  聯邦學習（Federated Learning）：本地訓練、只傳參數、保護隱私
 </div>
 
-<h3 id="l113">L113 機器學習概念</h3>
+<h3 id="l113">L113 機器學習概念 <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#l113" class="detail-link-sm">詳細說明</a></h3>
 <div class="card">
   <table>
     <tr><th>學習類型</th><th>說明</th><th>常見演算法</th></tr>
@@ -390,12 +399,12 @@
 
 <div class="card info">
   <strong>📊 評估指標</strong><br>
-  • 分類：<span class="tooltip-term" data-tip="精確率（Precision）與召回率（Recall）的調和平均，適用於不平衡資料集的模型評估。">F1-Score</span>、混淆矩陣<br>
-  • 迴歸：<span class="tooltip-term" data-tip="Mean Squared Error（均方誤差），計算預測值與真實值差距的平方平均，是迴歸最常用的損失函數。">MSE</span>、MAE、R²<br>
-  • 記法：分類用 <span class="tooltip-term" data-tip="交叉熵損失，用於分類任務，衡量預測機率分佈與真實標籤之間的差異。">Cross Entropy</span>，迴歸用 MSE
+  • 分類：F1-Score、混淆矩陣<br>
+  • 迴歸：MSE、MAE、R²<br>
+  • 記法：分類用 Cross Entropy，迴歸用 MSE
 </div>
 
-<h3 id="l114">L114 鑑別式 AI vs 生成式 AI</h3>
+<h3 id="l114">L114 鑑別式 AI vs 生成式 AI <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#l114" class="detail-link-sm">詳細說明</a></h3>
 <table>
   <tr><th></th><th>鑑別式 AI</th><th>生成式 AI</th></tr>
   <tr><td>目標</td><td>學習決策邊界</td><td>學習數據分佈</td></tr>
@@ -407,9 +416,9 @@
 
 <!-- ═══ 六 ═══ -->
 <section id="focus2">
-<h2><span class="num">六</span>科目二重點整理</h2>
+<h2><span class="num">六</span>科目二重點整理 <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#sub2" class="detail-link">完整詳解</a></h2>
 
-<h3 id="l121">L121 No Code / Low Code</h3>
+<h3 id="l121">L121 No Code / Low Code <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#l121" class="detail-link-sm">詳細說明</a></h3>
 <table>
   <tr><th></th><th>No Code</th><th>Low Code</th></tr>
   <tr><td>程式需求</td><td>完全不用寫</td><td>少量程式碼</td></tr>
@@ -418,7 +427,7 @@
   <tr><td>限制</td><td colspan="2">靈活性受限、客製化困難</td></tr>
 </table>
 
-<h3 id="l122">L122 生成式 AI 工具與應用</h3>
+<h3 id="l122">L122 生成式 AI 工具與應用 <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#l122" class="detail-link-sm">詳細說明</a></h3>
 <table>
   <tr><th>領域</th><th>工具</th></tr>
   <tr><td>文字生成</td><td>ChatGPT、Claude、Gemini</td></tr>
@@ -428,7 +437,7 @@
   <tr><td>音樂</td><td>Suno、ElevenLabs</td></tr>
 </table>
 
-<h3 id="l123">L123 生成式 AI 導入評估規劃</h3>
+<h3 id="l123">L123 生成式 AI 導入評估規劃 <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#l123" class="detail-link-sm">詳細說明</a></h3>
 <div class="card success">
   <strong>✅ 導入評估四大面向</strong>
   <ol style="margin-top:8px;padding-left:20px;">
@@ -441,36 +450,36 @@
 
 <div class="card danger">
   <strong>🚨 主要風險</strong><br>
-  • <span class="tooltip-term" data-tip="AI 系統因訓練資料或演算法設計而產生的系統性偏差，可能導致對特定群體的不公平對待。">偏見與公平性</span>（訓練資料中的歷史偏見可能被放大）<br>
-  • <span class="tooltip-term" data-tip="LLM 生成看似流暢合理但實際上錯誤的內容，原因是模型本質是「預測下一個詞」而非「理解事實」。">幻覺（Hallucination）</span>：看似合理但錯誤的輸出<br>
+  • 偏見與公平性（訓練資料中的歷史偏見可能被放大）<br>
+  • 幻覺（Hallucination）：看似合理但錯誤的輸出<br>
   • 資料隱私洩漏<br>
-  • <span class="tooltip-term" data-tip="透過精心設計的提示詞來繞過 AI 模型的安全限制，使其執行非預期行為的攻擊手法。">Prompt Injection</span> 攻擊<br>
+  • Prompt Injection 攻擊<br>
   • Vendor Lock-in 依賴風險
 </div>
 </section>
 
 <!-- ═══ 2026 新增重點 ═══ -->
 <section id="new">
-<h2><span class="num">✦</span>2026 年新增重點（高機率出題）</h2>
+<h2><span class="num">✦</span>2026 年新增重點（高機率出題） <a href="iPAS_AI_應用規劃師_初級_學習詳解.html#new" class="detail-link">完整詳解</a></h2>
 <p style="margin-bottom:12px;color:var(--gray-500);">根據 115/03 及 115/05 考試回報，以下主題務必掌握：</p>
 <div class="keyword-cloud">
-  <span class="tooltip-term" data-tip="AI 代理，能自主規劃任務、調用工具、執行多步驟操作，不需人類每一步指示。">Agentic AI</span>
-  <span class="tooltip-term" data-tip="Model Context Protocol，AI 模型與外部工具的通訊協議：AI Host → MCP Client → MCP Server。">MCP 資料流</span>
-  <span class="tooltip-term" data-tip="Retrieval-Augmented Generation，檢索增強生成，結合外部知識庫的 LLM 架構。">RAG</span>
-  <span class="tooltip-term" data-tip="Low-Rank Adaptation，高效微調技術，只需訓練少量參數即可適應新任務。">LoRA</span>
-  <span class="tooltip-term" data-tip="各機構本地訓練，只傳參數不傳資料，保護隱私的協作學習方式。">聯邦學習</span>
-  <span class="tooltip-term" data-tip="模型學習新任務後忘記舊知識的現象。">災難性遺忘</span>
-  <span class="tooltip-term" data-tip="描述任務步驟與工具關係的圖結構，讓 Agent 進行多步推理。">Solution Graph</span>
-  <span class="tooltip-term" data-tip="將知識圖譜或節點關聯融入提示文字，提升模型推理一致性。">Graph Prompting</span>
-  <span class="tooltip-term" data-tip="用多個向量表示同一概念的不同語意面向，提升 RAG 檢索精準度。">Multi-Vector</span>
-  <span class="tooltip-term" data-tip="Automated Prompt Engineering，模型自動生成、測試、優化提示詞。">APE</span>
-  <span class="tooltip-term" data-tip="Massive Multitask Language Understanding，57 學科領域的 LLM 評測基準。">MMLU</span>
+  Agentic AI
+  MCP 資料流
+  RAG
+  LoRA
+  聯邦學習
+  災難性遺忘
+  Solution Graph
+  Graph Prompting
+  Multi-Vector
+  APE
+  MMLU
   <span>GSM8K</span> <span>C-Eval</span>
-  <span class="tooltip-term" data-tip="監管機構提供的有限範圍測試環境，讓創新技術在監管豁免下實驗。">監理沙盒</span>
-  <span class="tooltip-term" data-tip="人類在迴路中，AI 保留人類最終決策權，尤其在高風險領域。">Human-in-the-loop</span>
-  <span class="tooltip-term" data-tip="Variational Autoencoder，變分自編碼器，一種生成模型。">VAE</span>
-  <span class="tooltip-term" data-tip="一種強化學習演算法，透過 Q-Table 記錄狀態-動作價值來學習最佳策略。">Q-Learning</span>
-  <span class="tooltip-term" data-tip="使用神經網路取代 Q-Table 的強化學習演算法，可處理高維度狀態空間。">Deep Q-Learning</span>
+  監理沙盒
+  Human-in-the-loop
+  VAE
+  Q-Learning
+  Deep Q-Learning
 </div>
 </section>
 
@@ -598,33 +607,12 @@
 </section>
 
 <div style="text-align:center;padding:40px 0 20px;color:var(--gray-500);font-size:14px;">
-  📂 同目錄還有 <a href="iPAS_AI_應用規劃師_題庫本.html" style="color:var(--primary);">互動題庫本</a> 可做練習<br>
+  📖 <a href="iPAS_AI_應用規劃師_初級_學習詳解.html" style="color:var(--primary);">完整名詞詳解</a>
+  ｜ 📂 <a href="iPAS_AI_應用規劃師_題庫本.html" style="color:var(--primary);">互動題庫本</a><br>
   祝考試順利！🎯
 </div>
 
 </div>
 
-<!-- Tooltip -->
-<div class="tooltip-box" id="tooltip"></div>
-
-<script>
-// Tooltip system
-const tip = document.getElementById('tooltip');
-document.querySelectorAll('.tooltip-term').forEach(el => {
-  el.addEventListener('mouseenter', function(e) {
-    tip.textContent = this.dataset.tip;
-    tip.classList.add('show');
-    const rect = this.getBoundingClientRect();
-    tip.style.left = Math.min(rect.left, window.innerWidth - 360) + 'px';
-    tip.style.top = (rect.bottom + 8) + 'px';
-  });
-  el.addEventListener('mouseleave', function() { tip.classList.remove('show'); });
-  el.addEventListener('mousemove', function() {
-    const rect = this.getBoundingClientRect();
-    tip.style.left = Math.min(rect.left, window.innerWidth - 360) + 'px';
-    tip.style.top = (rect.bottom + 8) + 'px';
-  });
-});
-</script>
 </body>
 </html>
